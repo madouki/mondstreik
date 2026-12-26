@@ -121,7 +121,7 @@ const talkFalter=async()=>{
   {t:"Ich lasse Sie zwei mal allein.",end:1,f:()=>say(["F","Diskret. Das schätze ich."])}]) };
 
 return {start:"harbor",scenes:{
-harbor:{title:"Hafen von Quallenau",file:"harbor",music:"harbor",spawn:[0,1.2],from:{office:[7.4,.4],tower:[-1.2,-3.6]},
+harbor:{title:"Hafen von Quallenau",file:"harbor",music:()=>F.moon?"hafenswing":"harbor",spawn:[0,1.2],from:{office:[7.4,.4],tower:[-1.2,-3.6]},
  cam:{p:[1.6,4.5,12.2],t:[1.6,1.35,-2.2],fov:37,track:[-2.6,3.4]},
  walk:[-2.15,10.2,-4.1,4.2],blocks:[[2.0,-2.8,1.15],[3.2,-2.9,1.15],[6.1,-.75,.95],[4.85,-3.5,.75],[.6,-3.35,.8],[10.2,-2.8,2.5],[9.2,2.1,.75],[-1,2.1,.33,()=>!F.gotBucket],[-1.2,3.4,.45],[7.6,1.2,.25],[-1.75,-4.7,.3],[4.9,-3.3,.3]],
  actors:[["knips",[2.75,.62,-3.15],8,.95],["tusche",[-4.6,-1.38,1.5],62,1.0]],

@@ -30,7 +30,7 @@ g.hint=()=>{
   if(!F.plu) return "Im Wartesaal sitzt jemand, der schon sehr lange wartet. Rede mit ihm."; return "Pluto fehlt etwas, das Saturn hat. Auf der Terrasse steht ein Fass mit einem losen Reifen." }
  if(!F.eins) return has("besen")?"Benutze den Besen mit der Uhr über dem Schalter.":"Die Pause endet um eins. Die Uhr hängt hoch. Auf der Terrasse lehnt etwas Langes.";
  if(!F.hatAkte) return has("akte")?"Gib dem Amtsrat die Akte.":"Durchsuche den Aktenschrank. Man sortiert hier nach Beruf. Der Mond macht nachts Licht.";
- if(!F.hatBild){ if(has("lichtbild")) return "Gib dem Amtsrat das Lichtbild."; return F.traurig?"Schnell, benutze das Lichtbildgerät auf der Terrasse, solange er so schaut.":"Der Mond grinst auf jedem Bild. Rede mit ihm, bis ihm das Lächeln vergeht." }
+ if(!F.hatBild){ if(has("lichtbild")) return "Gib dem Amtsrat das Lichtbild."; return F.traurig?"Schnell, benutze das Lichtbildgerät auf der Terrasse. Klicke genau dann, wenn er ernst schaut.":"Der Mond grinst auf jedem Bild. Rede mit ihm, bis ihm das Lächeln vergeht." }
  if(!has("bescheid")){ if(has("kissenvoll")) return "Gib dem Amtsrat das volle Stempelkissen."; if(has("kissen")) return "Tauche das Stempelkissen in den Eimer auf der Terrasse. Da ist Nacht drin."; return "Rede mit dem Amtsrat." }
  return "Benutze den Bescheid mit der Himmelsmechanik auf der Terrasse." };
 
@@ -101,13 +101,13 @@ const foto=async()=>{
  if(F.hatBild||has("lichtbild")) return say(["T","Eins reicht. Er fragt sonst nach Abzügen.","roll"]);
  if(!F.eins) return say(["T","Ein Lichtbildgerät. Solange keiner ein Lichtbild verlangt, verschwende ich keinen Blitz."]);
  if(!F.traurig){ await say(["T","Bitte recht unfreundlich!"]); await g.blitz(); return F.fz?say(["M","War ich diesmal ernst?","happy"],["T","Man sieht vierzehn Zähne. Sie haben gar keine Zähne!","shock"]):(F.fz=1,say(["M","Käsekuchen!","happy"],["T","Er strahlt. Alles weiß. So nimmt das kein Amt der Welt.","roll"],["T","Ich muss ihm irgendwie die Laune verderben. Das ist ja quasi mein Beruf.","cam"])) }
- await say(["T","Und nicht zwinkern."]); await g.blitz(); give("lichtbild"); g.traurig(0); save(); await say(["T","Perfekt. So viel Elend auf einem Bild. Er sieht aus wie Tante Gerda im Reisepass.","happy"],["M","Eine Hymne …","sad"],["T","Ich singe Ihnen nachher was."],["M","Bitte nicht.","shock"]) };
+ await say(["T","Und nicht zwinkern."]); await g.foto([["T","Zu früh! Das war noch Vorfreude.","roll"],["T","Da war ein Zahn zu sehen. Ein ausgedachter!","angry"],["M","Moment! Ich denke nur schnell an die Hymne.","sad"]]); await g.blitz(); give("lichtbild"); g.traurig(0); save(); await say(["T","Perfekt. So viel Elend auf einem Bild. Er sieht aus wie Tante Gerda im Reisepass.","happy"],["M","Eine Hymne …","sad"],["T","Ich singe Ihnen nachher was."],["M","Bitte nicht.","shock"]) };
 
 return {start:"amt",intro:[["T","Kaum ist der Mond zurück, kommt Post. »Ein Himmel, zwei Monde. Erscheinen Sie sofort.« Per Brieftaube. Mit Rückschein.","roll"],["T","Das Amt für Himmelskörper. Es liegt auf einer Wolke. Die Taube hat mich getragen. Wir reden beide nicht darüber.","cam"]],
 endTitle:"Genehmigt",endText:"Kapitel 4: Das Amt für Himmelskörper. Mit Tilda Zunder, Amtsrat Schleich, Pluto, dem Mond, dem Käse und einem Paket. Danke fürs Spielen!",
 epilog:[["M","Ich hänge! Ganz oben! Und keiner steht mir im Licht!","happy"],["L","Er kreist um mich! Tilda! Ich habe einen Mond! Ich habe einen eigenen Mond!","shock"],["T","Es ist ein Käse, Pluto."],["L","Er ist wunderschön.","happy"],["S","Planet mit Ring und Mond. Das ist … ein klarer Fall. Ich korrigiere … den Tippfehler.","smug"],["L","Heißt das, ich bin wieder einer?","shock"],["S","Bis zur nächsten … Mittagspause.","happy"],["T","Wenn jetzt jemand weint, dann ist das der Käse.","cam"],["M","Gute Nacht, Tilda. Wie kommen Sie eigentlich nach Hause?"],["T","Oh nein. Die Taube.","shock"]],
 scenes:{
-amt:{title:"Amt für Himmelskörper",file:"amt",music:"amt",indoor:1,spawn:[-1.0,1.2],from:{himmel:[-4.5,.7]},lamps:[[.9,3.5,-.2],[-2.4,3.6,-.3],[4.4,2.6,-2.2]],
+amt:{title:"Amt für Himmelskörper",file:"amt",music:()=>F.eins?"amtflott":"amt",indoor:1,spawn:[-1.0,1.2],from:{himmel:[-4.5,.7]},lamps:[[.9,3.5,-.2],[-2.4,3.6,-.3],[4.4,2.6,-2.2]],
  cam:{p:[0,2.75,7.6],t:[0,1.72,-2],fov:41,track:[-1.15,1.3]},walk:[-4.9,4.7,-.55,2.2],blocks:[[1.2,-1.1,.6],[2.4,-1.1,.6],[3.6,-1.1,.6],[-4.35,-1.5,.5],[5.0,.2,.45],[-2.7,-1.4,.75],[-1.75,-1.4,.75],[-.8,-1.4,.75]],
  actors:[["schleich",[2.35,.14,-2.15],-4,1.12],["pluto",[-1.75,.53,-1.42],6,.92]],
  spots:[

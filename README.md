@@ -19,7 +19,9 @@ Auch auf itch.io: https://madouki4781.itch.io/mondstreik
 - Rechtsklick: begaffen
 - Gegenstand unten anklicken, dann auf etwas anwenden oder mit einem anderen kombinieren
 - Leertaste: zeigt alles Interessante
-- Notizbuch: Aufgaben und Tipps
+- Notizbuch: Aufgaben, Tipps und die letzten Gespräche
+- Doppelklick: rennen, an Türen sofort hindurch
+- Esc: ganzes Gespräch überspringen, Ziffern 1 bis 9: Antwort wählen
 
 ## Kapitel 3: Der Mond am Strand
 Zwei Spielfiguren: Tilda auf der Insel, Zollkrebs Knips daheim im Hafen. Der Knopf oben rechts oder Taste W wechselt, die Rohrpost schickt Gegenstände hin und her.
