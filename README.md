@@ -1,0 +1,26 @@
+# Mondstreik
+
+Ein humorvolles 3D-Point-and-Click-Adventure auf Deutsch, direkt im Browser.
+
+**[Jetzt spielen](https://madouki.github.io/mondstreik/)**
+
+![Mondstreik](vorschau.jpg)
+
+Der Mond hat die Arbeit niedergelegt. Das Meer ist weg, die Schiffe liegen schief, und Laternenanzünderin Tilda Zunder hat seit drei Wochen Nachtschicht.
+
+## Steuerung
+- Klick: gehen, Dinge und Figuren benutzen. Oder erst unten ein Verb wählen: Begaffen, Anquatschen, Einsacken, Rumfummeln
+- Rechtsklick: begaffen
+- Gegenstand unten anklicken, dann auf etwas anwenden oder mit einem anderen kombinieren
+- Leertaste: zeigt alles Interessante
+- Notizbuch: Aufgaben und Tipps
+
+## Zu langsam?
+Unter „Optionen“ lässt sich die Grafik auf „Niedrig“ oder „Sehr niedrig“ stellen. Automatisch passt sie sich selbst an.
+
+## Technik
+three.js, Modelle aus Blender, Stimmen mit [Piper](https://github.com/rhasspy/piper) (Sprachdaten: Eva K., Karlsson und Ramona aus dem M-AILABS-Datensatz, Kerstin und Thorsten CC0).
+
+Schriften: Chelsea Market und Rammetto One (SIL Open Font License).
+
+Lokal starten: `python3 -m http.server`, dann http://localhost:8000 öffnen.
