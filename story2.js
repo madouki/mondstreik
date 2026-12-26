@@ -76,13 +76,13 @@ const talkPilze=async()=>{
  if(F.lit) return say(["P","Champignon! Hihihi! Champignon!","happy"],["T","Ich habe etwas Furchtbares angerichtet.","cam"]);
  if(!F.pilz){ F.pilz=1; await say(["T","Pilze. Grau und traurig. Wie ein Montag."],["P","Wir leuchten nur, wenn wir lachen! Und hier ist seit Jahren nichts mehr lustig!","sad"]) }
  for(const j of jokes){ await say(j.q); await g.quiz(j.o); g.giggle(); await g.wait(1.1) }
- F.lit=1; show("pilzAus",0);show("pilzAn",1);show("pilzGlow",1); sfx("good"); save(); await say(["P","Champignon! Champignon! Wir leuchten! Wir kriegen keine Luft!","happy"],["T","Drei Wochen Nachtschicht, und das war mein größter Erfolg vor Publikum.","cam"]) };
+ F.lit=1; g.mus("waldfest"); show("pilzAus",0);show("pilzAn",1);show("pilzGlow",1); sfx("good"); save(); await say(["P","Champignon! Champignon! Wir leuchten! Wir kriegen keine Luft!","happy"],["T","Drei Wochen Nachtschicht, und das war mein größter Erfolg vor Publikum.","cam"]) };
 
 return {start:"wald",intro:[["T","Der Mond hat Urlaub. Genehmigt, gestempelt, vierzehn Tage. Und was fällt jetzt aus? Richtig. Die Nacht.","roll"],["T","Er hat gesagt: Such dir halt eine Vertretung. Im Nebelwald, da wohnen Fachkräfte.","cam"],["T","Fachkräfte wofür, hat er nicht gesagt.","sad"]],
 endTitle:"Alles Käse, Quallenau",endText:"Kapitel 2: Der Nebelwald. Mit Tilda Zunder, Herrn Sanft, Dr. Plombe, Prinz Quappe, den Pilzen und einem Paket.",
 epilog:[["Q","Ein Käse! Am Himmel! Ich beanspruche ihn für die Krone!","shock"],["W","Er ist wunderschön. Mir kommen die Tränen. Und ein bisschen Hunger.","sad"],["B","Regelmäßiges Essen von Käse stärkt den Zahnschmelz! Leider hängt er jetzt da oben!","angry"],["X","Ist das die Sonne? Endlich! Wo ist mein Handtuch?","happy"],["T","Er hängt schief, er riecht, und bei Regen tropft er vermutlich.","cam"],["T","Bestes Einstellungsgespräch meines Lebens. Gute Nacht.","happy"]],
 scenes:{
-wald:{title:"Nebelwald",file:"wald",music:"wald",dark:.66,fog:["#24506e",.034],spawn:[-1.4,.9],from:{praxis:[5.0,-1.0]},pond:[-4.6,-.13,1.3,1.5],
+wald:{title:"Nebelwald",file:"wald",music:()=>F.lit?"waldfest":"wald",dark:.66,fog:["#24506e",.034],spawn:[-1.4,.9],from:{praxis:[5.0,-1.0]},pond:[-4.6,-.13,1.3,1.5],
  lamps:[[1.9,2.3,-4.3],[4.4,1.6,-1.7],[-5.8,2.0,-2.6],[2.6,1.0,3.2]],
  cam:{p:[1.4,4.0,11.8],t:[1.4,1.45,-2.2],fov:38,track:[-3.0,3.0]},walk:[-2.7,9.0,-2.0,3.6],
  blocks:[[0,-2.8,1.1],[1.15,-2.3,.4],[5.6,-3.7,2.1],[2.75,2.85,.8],[8,-.9,.45],[3.4,-2,.62],[-4.6,1.3,1.75],[8.9,2.0,.9]],
