@@ -79,11 +79,11 @@ const FLOSK=[
  {g:["G","Fünf Sterne! Die Leute kommen gerne!","smug"],a:{t:"Und winken uns dann aus sicherer Ferne!"}},
  {g:["G","Unser Service ist schnell und fein!","angry"],a:{t:"Ich kam als Kind zur Tür herein!"}}];
 const PATZER=[["G","Das reimt sich nicht. Beschwerde abgewiesen!","happy"],["G","Holprig! Ich habe Schulkinder besser reklamieren hören!","smug"],["G","Kein Reim, kein Recht. Hausordnung, Seite eins!","angry"]], TREFF=[["G","Das war mein guter Fuß!","shock"],["G","Unerhört! Und auch noch sauber im Versmaß!","angry"],["G","Mir wackelt das Bein!","shock"]];
-const duell=async()=>{ let p=0,n=0,z=F.dz||0; await say(["T","Ich möchte einen Gast auschecken. Den runden."],["G","Auschecken? Bei uns checkt niemand aus. Bei uns wird reklamiert! Drei Treffer, und er ist frei. Gereimt, wenn ich bitten darf!","smug"]);
+const duell=async()=>{ let p=0,n=0,z=F.dz||0; await say(["T","Ich möchte einen Gast auschecken. Den runden."],["G","Auschecken? Bei uns checkt niemand aus. Bei uns wird reklamiert! Drei Treffer, und er ist frei. Gereimt, wenn ich bitten darf!","smug"]); g.musik("duell"); g.score(0);
  while(p<3){ const q=FLOSK[z%6], o=[q,FLOSK[(z+1+n%2)%6],FLOSK[(z+3)%6]].map(x=>({t:x.a.t,q:x})); o.push({t:["Selber!","Das sage ich meiner Möwe!","Ich kenne Ihre Mutter!"][z%3]}); for(let i=o.length-1;i>0;i--){ const j=(z*7+i*5)%(i+1); [o[i],o[j]]=[o[j],o[i]] } F.dz=++z; await say(q.g); const w=await g.pick([...o,{t:"[Aufgeben und später weiterschimpfen]",end:1}]);
-  if(w.end) return say(["G","Aufgeben! Das machen hier fast alle. Meistens beim Frühstück.","happy"]);
-  await say([ "T",w.t,"smug" ]); if(w.q==q){ sfx(p==2?"tusch":"stamp"); g.wobble(); await say(TREFF[p++]) } else await say(PATZER[n++%3]) }
- F.duel=1; if(!n) F.duelpur=1; save(); sfx("good"); await say(["G","Genug! Ich habe seit dem Theater nicht mehr so gelitten!","shock"],["G","Ihr Mond ist ausgecheckt. Das Bändchen dürfen Sie selbst entfernen. Wir haben keine Schere, die das kann.","sad"],["T","Gereimt beschimpft und trotzdem höflich verabschiedet. So muss Urlaub sein.","cam"]) };
+  if(w.end){ g.score(null); g.musik(); return say(["G","Aufgeben! Das machen hier fast alle. Meistens beim Frühstück.","happy"]) }
+  await say([ "T",w.t,"smug" ]); if(w.q==q){ sfx(p==2?"tusch":"stamp"); g.wobble(); g.score(p+1); await say(TREFF[p++]) } else await say(PATZER[n++%3]) }
+ g.score(null); g.musik(); F.duel=1; if(!n) F.duelpur=1; save(); sfx("good"); await say(["G","Genug! Ich habe seit dem Theater nicht mehr so gelitten!","shock"],["G","Ihr Mond ist ausgecheckt. Das Bändchen dürfen Sie selbst entfernen. Wir haben keine Schere, die das kann.","sad"],["T","Gereimt beschimpft und trotzdem höflich verabschiedet. So muss Urlaub sein.","cam"]) };
 const talkStelz=async()=>{
  if(!F.stelz){ F.stelz=1; await say(["G","Willkommen im Hotel zur Ebbe! Direktorin von Stelz. Haben Sie reserviert?","happy"],["T","Nein."],["G","Wunderbar. Dann kann auch nichts schiefgehen.","smug"]) }
  if(F.ohr&&!F.duel&&!F.ohrweg) return say(["G","La la la, ich höre nichts! Die Klingel ist in meinem Kopf!","sad"]).then(async()=>{ F.ohrweg=1; await say(["T","Dann bediene ich mich mal."]) });
