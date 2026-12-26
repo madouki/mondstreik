@@ -121,14 +121,14 @@ const talkFalter=async()=>{
   {t:"Ich lasse Sie zwei mal allein.",end:1,f:()=>say(["F","Diskret. Das schätze ich."])}]) };
 
 return {start:"harbor",scenes:{
-harbor:{title:"Hafen von Quallenau",file:"harbor",music:()=>F.moon?"hafenswing":"harbor",spawn:[0,1.2],from:{office:[7.4,.4],tower:[-1.2,-3.6]},
+harbor:{title:"Hafen von Quallenau",file:"harbor",music:()=>F.moon?"hafenswing":"harbor",spawn:[0,1.2],from:{office:[7.4,.4],tower:[-1.2,-3.6]},stoer:[[-1.7,3.6,.2],[7.94,1.2,.2]],
  cam:{p:[1.6,4.5,12.2],t:[1.6,1.35,-2.2],fov:37,track:[-2.6,3.4]},
  walk:[-2.15,10.2,-4.1,4.2],blocks:[[2.0,-2.8,1.15],[3.2,-2.9,1.15],[6.1,-.75,.95],[4.85,-3.5,.75],[.6,-3.35,.8],[10.2,-2.8,2.5],[9.2,2.1,.75],[-1,2.1,.33,()=>!F.gotBucket],[-1.2,3.4,.45],[7.6,1.2,.25],[-1.75,-4.7,.3],[4.9,-3.3,.3]],
  actors:[["knips",[2.75,.62,-3.15],8,.95],["tusche",[-4.6,-1.38,1.5],62,1.0]],
  spots:[
   {id:"knips",n:"Zollkrebs Knips",p:[2.7,1.5,-3],r:.85,w:[2.5,-1.35],v:"Reden",look:()=>say(["T","Knips. Beamter mit Leib und Panzer."]),use:talkKnips,
    items:{ink:async()=>{ if(!has("form")) return say(["K","Tinte? Wofür? Hier liegt kein Antrag vor!","angry"]); take("ink");F.ink=1;sfx("squirt");save(); await say(["K","Mitternachtsblau! Das Kissen trinkt! Es lebt!","shock"],["T","Dann bitte einmal Formular siebenundzwanzig b."]); await fillForm() },form:async()=>F.ink?fillForm():say(["K","Kein Stempel ohne Tinte. Keine Tinte ohne … nun, ich habe keine Tinte."]),bucketfull:()=>say(["K","Flüssigkeiten über einem Liter sind anzumelden!","angry"]),sock:()=>say(["K","Das ist kein Schmuggelgut. Das ist ein Hilferuf.","shock"])}},
-  {id:"tusche",n:"Fräulein Tusche",p:[-4.6,-.7,1.5],r:.85,w:[-2.1,1.7],v:"Reden",look:()=>say(["T","Acht Arme, eine Perlenkette und mehr Bühnenpräsenz als der ganze Stadtrat."]),use:talkTusche,
+  {id:"tusche",n:"Fräulein Tusche",p:[-4.6,-.7,1.5],r:.85,w:[-2.6,2.3],v:"Reden",look:()=>say(["T","Acht Arme, eine Perlenkette und mehr Bühnenpräsenz als der ganze Stadtrat."]),use:talkTusche,
    items:{bucketfull:async()=>{ take("bucketfull");give("bucket");F.watered=1;sfx("splash");g.puddle();save(); await say(["D","Ah! Wasser! Kalt! Herrlich! Zugabe!","shock"],["T","Mehr gibt die Pumpe nicht her."],["D","Du hast eine Karriere gerettet, Schätzchen. Was immer du brauchst, frag mich."]) },bucket:()=>say(["D","Ein leerer Eimer. Wie mein Terminkalender.","sad"]),sock:()=>say(["D","Ich habe acht Füße und keiner davon ist so verzweifelt."])}},
   {id:"boat",n:"Die gestrandete Grätje",p:[-5.6,-.7,-1.6],r:.8,w:[-2.1,-.9],v:"Klopfen",look:()=>say(["T","Die Grätje. Vor drei Wochen ein Schiff, jetzt ein sehr schiefes Haus.","roll"]),use:()=>say(["T","Niemand zu Hause. Der Kapitän sucht vermutlich das Meer."]),items:{bucketfull:()=>say(["T","Ein Eimer reicht nicht ganz. Ich habe nachgerechnet."])}},
   {id:"sail",n:"Segel",p:[-5.6,1.35,-1.9],r:.85,w:[-2.1,-.6],v:"Nehmen",when:()=>!F.gotSail,look:()=>say(["T","Ein Segel mit mehr Loch als Tuch. Aber es ist groß. Sehr groß."]),use:async()=>{ if(!F.moon) return say(["T","Was soll ich mit einem kaputten Segel? Ich habe schon eine kaputte Regenjacke."]); F.gotSail=1;show("sail",0);sfx("cloth");give("sail"); await say(["T","Ich leihe es mir aus. Der Wind braucht es gerade nicht."],["T","Zwölf Quadratmeter Segel. In die Hosentasche. Frag nicht, wie. Ich habe auch Fragen.","cam"]) }},
