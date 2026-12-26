@@ -28,7 +28,7 @@ Zwei Spielfiguren: Tilda auf der Insel, Zollkrebs Knips daheim im Hafen. Der Kno
 Der Mond ist zurück, aber der Käse hängt noch. Zwei Monde, eine Stelle, und das Amt macht seit 1954 Mittagspause. Mit Amtsrat Schleich und Pluto.
 
 ## Orden für Unfug
-Zweiundzwanzig Orden lassen sich freischalten, zu sehen im Notizbuch. Tipp: Kombiniere alles mit allem, und sei ruhig unhöflich.
+Siebenundzwanzig Orden lassen sich freischalten, zu sehen im Notizbuch. Tipp: Kombiniere alles mit allem, und sei ruhig unhöflich.
 
 ## Pixel 1992
 Taste P oder die Optionen schalten auf grobe Pixel und wenige Farben um. Das läuft auch auf schwachen Rechnern deutlich schneller.
