@@ -19,6 +19,9 @@ Der Mond hat die Arbeit niedergelegt. Das Meer ist weg, die Schiffe liegen schie
 - Leertaste: zeigt alles Interessante
 - Notizbuch: Aufgaben und Tipps
 
+## Orden für Unfug
+Sechzehn Orden lassen sich freischalten, zu sehen im Notizbuch. Tipp: Kombiniere alles mit allem, und sei ruhig unhöflich.
+
 ## Zu langsam?
 Unter „Optionen“ lässt sich die Grafik auf „Niedrig“ oder „Sehr niedrig“ stellen. Automatisch passt sie sich selbst an.
 
