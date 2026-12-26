@@ -24,6 +24,9 @@ Auch auf itch.io: https://madouki4781.itch.io/mondstreik
 ## Kapitel 3: Der Mond am Strand
 Zwei Spielfiguren: Tilda auf der Insel, Zollkrebs Knips daheim im Hafen. Der Knopf oben rechts oder Taste W wechselt, die Rohrpost schickt Gegenstände hin und her.
 
+## Kapitel 4: Das Amt für Himmelskörper
+Der Mond ist zurück, aber der Käse hängt noch. Zwei Monde, eine Stelle, und das Amt macht seit 1954 Mittagspause. Mit Amtsrat Schleich und Pluto.
+
 ## Orden für Unfug
 Zweiundzwanzig Orden lassen sich freischalten, zu sehen im Notizbuch. Tipp: Kombiniere alles mit allem, und sei ruhig unhöflich.
 
@@ -39,3 +42,6 @@ three.js, Modelle aus Blender, Stimmen mit [Piper](https://github.com/rhasspy/pi
 Schriften: Chelsea Market und Rammetto One (SIL Open Font License).
 
 Lokal starten: `python3 -m http.server`, dann http://localhost:8000 öffnen.
+
+## Bauen
+`main.js` und die `story*.js` sind der Quelltext. `node bau.mjs` (in den Quelldateien) fasst sie mit three.js (MIT-Lizenz) zu `spiel.js` zusammen.
