@@ -19,8 +19,11 @@ Der Mond hat die Arbeit niedergelegt. Das Meer ist weg, die Schiffe liegen schie
 - Leertaste: zeigt alles Interessante
 - Notizbuch: Aufgaben und Tipps
 
+## Kapitel 3: Der Mond am Strand
+Zwei Spielfiguren: Tilda auf der Insel, Zollkrebs Knips daheim im Hafen. Der Knopf oben rechts oder Taste W wechselt, die Rohrpost schickt Gegenstände hin und her.
+
 ## Orden für Unfug
-Sechzehn Orden lassen sich freischalten, zu sehen im Notizbuch. Tipp: Kombiniere alles mit allem, und sei ruhig unhöflich.
+Zweiundzwanzig Orden lassen sich freischalten, zu sehen im Notizbuch. Tipp: Kombiniere alles mit allem, und sei ruhig unhöflich.
 
 ## Zu langsam?
 Unter „Optionen“ lässt sich die Grafik auf „Niedrig“ oder „Sehr niedrig“ stellen. Automatisch passt sie sich selbst an.
