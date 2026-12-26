@@ -8,6 +8,10 @@ Ein humorvolles 3D-Point-and-Click-Adventure auf Deutsch, direkt im Browser.
 
 Der Mond hat die Arbeit niedergelegt. Das Meer ist weg, die Schiffe liegen schief, und Laternenanzünderin Tilda Zunder hat seit drei Wochen Nachtschicht.
 
+## Kapitel
+1. **Mondstreik**: Der Mond bleibt liegen, bis seine Forderungen erfüllt sind.
+2. **Der Nebelwald**: Der Mond ist im Urlaub, Tilda sucht eine Vertretung. Kapitel 2 lässt sich im Titelbild direkt starten.
+
 ## Steuerung
 - Klick: gehen, Dinge und Figuren benutzen. Oder erst unten ein Verb wählen: Begaffen, Anquatschen, Einsacken, Rumfummeln
 - Rechtsklick: begaffen
