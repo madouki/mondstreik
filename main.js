@@ -86,7 +86,7 @@ const glow=new THREE.MeshBasicMaterial({vertexColors:true,color:new THREE.Color(
 const mkInk=w=>{const m=new THREE.MeshBasicMaterial({color:'#160a2c',side:THREE.BackSide});m.onBeforeCompile=s=>s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normalize(normal)*'+w+';');m.customProgramCacheKey=()=>'ink'+w;return m},ink=mkInk('.011'),inkBig=mkInk('.028');
 /* ---------- Ton ---------- */
 const AC=new (window.AudioContext||window.webkitAudioContext)(),bus={};for(const k of['v','m','s']){bus[k]=AC.createGain();bus[k].gain.value=CFG[k];bus[k].connect(AC.destination)}
-const an=AC.createAnalyser();an.fftSize=512;an.connect(bus.v);const anB=new Uint8Array(256),bufs={};
+const an=AC.createAnalyser();an.fftSize=512;an.connect(bus.v);const vk=AC.createDynamicsCompressor();vk.threshold.value=-13;vk.knee.value=8;vk.ratio.value=3;vk.attack.value=.004;vk.release.value=.16;vk.connect(an);const anB=new Uint8Array(256),bufs={};
 const load=u=>bufs[u]??=fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject(u)).then(b=>AC.decodeAudioData(b)).catch(()=>null);
 const hash=s=>{let x=5381;for(const c of s)x=(Math.imul(x,33)^c.codePointAt(0))>>>0;return x.toString(16)};
 // Stimmen: je Figur eine Datei mit aneinandergehaengten MP3s, voices.json nennt Figur, Start und Laenge
@@ -138,7 +138,7 @@ let alle=0;const HIST=[],heisst=w=>w=='Y'&&CH==4?(cur=='amt'?'Durchsage':focus>3
   if(mus.g)mus.g.gain.setTargetAtTime(.45,AC.currentTime,.15);
   const buf=TEST?null:await Promise.race([voice(hash(w+t)),wait(2.5).then(()=>null)]);let src;
   await new Promise(done=>{let to;const end=()=>{clearTimeout(to);skip=null;try{src?.stop()}catch{}done()};
-   if(buf&&AC.state=='running'){src=AC.createBufferSource();src.buffer=buf;src.connect(an);src.start();to=setTimeout(end,buf.duration*1000+280)}else to=setTimeout(end,TEST?(window.LANG||5):900+t.length*58);skip=end;if(TEST)LOG.push(w+': '+t)});
+   if(buf&&AC.state=='running'){src=AC.createBufferSource();src.buffer=buf;src.connect(vk);src.start();to=setTimeout(end,buf.duration*1000+280)}else to=setTimeout(end,TEST?(window.LANG||5):900+t.length*58);skip=end;if(TEST)LOG.push(w+': '+t)});
   if(a){a.talk=0;if(em=='cam')await wait(.45);emo(a,null);if(em=='cam'&&a.back!=null&&!ending)a.want=a.back}speaker=null}
  zt=0;$('sub').hidden=true;if(mus.g)mus.g.gain.setTargetAtTime(1,AC.currentTime,.5);busy--}
 let fotoK=null,speaker=null,subA=null,lastSt=-99,lastWa=-99;const LOG=[],SURF={himmel:'holz',strand:'sand',wald:'gras',office:'holz',tower:'holz',praxis:'holz'},EMS={shock:'boing',angry:'grummel',happy:'kling',roll:'pfeif',smug:'wusch'},ZUF={amt:['tick','tick','knarz'],himmel:['kling','horn'],harbor:['horn','knarz','gull'],tower:['horn','knarz'],wald:['knack','knack'],strand:['gull','splash'],lobby:['tick','tick'],office:['tick','knarz'],praxis:['tick']};let lastEm=-9,zuf=9;
