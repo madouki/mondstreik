@@ -156,7 +156,7 @@ async function makeIcons(){if(!/icons/.test(location.search)){icons=await(await 
 /* ---------- Spielzustand ---------- */
 let F={},inv=[],cur=null,scn=null,busy=0,sel=null,over=null,skip=null;
 const save=()=>{if(started)orden();if(started&&!ending)store.set({ch:CH,F:{...F},inv:[...inv],s:cur,p:[til.g.position.x,til.g.position.z]})};
-const wait=s=>new Promise(r=>setTimeout(r,(TEST?.02:1)*s*1000));
+const wait=s=>new Promise(r=>setTimeout(r,(TEST&&!window.ECHT?.02:1)*s*1000));
 /* Mimik: Zielwerte je Gefuehl, animate() blendet weich dorthin. lid = wie weit das Lid zu ist, ex = Augenrollen */
 const EMO={
  angry:{sm:-.6,br:-.05,lid:.30,hx:.26,sh:1,sq:-.07,es:.12,mo:.7,mw:.35,sym:'puff',arm:[-1.9,.35,-.5,-.75],os:.55,of:19},
@@ -353,7 +353,7 @@ async function finale4(){busy++;const P=scn.g.P,m=actors.moon,b=m.g,k=kaese;awai
  await say(...ST.epilog);$('end').querySelector('h1').textContent=ST.endTitle;$('end').querySelector('p').textContent=ST.endText;$('bNext').hidden=true;Z.ende4=1;orden();$('end').hidden=false;busy=0;$('bStart').disabled=false}
 
 /* ---------- Szene wechseln ---------- */
-let water,sea,grid,anims=[];const tween=(d,f)=>new Promise(r=>{anims.push({t:0,d:TEST?.05:d,f,r})});
+let water,sea,grid,anims=[];const tween=(d,f)=>new Promise(r=>{anims.push({t:0,d:TEST&&!window.ECHT?.05:d,f,r})});
 const fade=async v=>{dunkel=v;const el=$('iris'),q=til?.g.parent?proj([til.g.position.x,1.3,til.g.position.z]):[innerWidth/2,innerHeight/2],far=Math.hypot(innerWidth,innerHeight)*2.1;el.style.left=q[0]+'px';el.style.top=q[1]+'px';const go=(z,ms)=>{el.style.transition=`width ${ms}ms cubic-bezier(.5,0,.4,1),height ${ms}ms cubic-bezier(.5,0,.4,1)`;el.style.width=el.style.height=z+'px'};el.hidden=false;
  if(v){go(far,0);el.offsetWidth;go(150,430);await wait(.52);go(0,150);await wait(.2)}else{go(0,0);el.offsetWidth;go(far,620);await wait(.6);el.hidden=true}};
 const LQ={value:0};// Kapitelkarten: gemalter Himmel in Kapitelfarben, davor der Mond in passender Laune
@@ -432,15 +432,18 @@ const BR={moon:1.55,pluto:.75,tako:.95,knips:1.0,falter:1.0,tusche:.95,schleich:
 // dlC: wie weit die Antwortliste in die Szene ragt; bleibt fuer die Dauer des Gespraechs, damit das Bild ruhig steht
 // Begaffen: Nahaufnahme des Gegenstands auf derselben Sichtlinie wie die Totale, danach zurueck auf Tilda
 let schau=null,wr=null,hart=0;const P0=V3(),L0=V3();
-function blick(s){if(ending||fotoK||!til?.g.visible||halt)return;const B=cam.position,o=V3(...s.p),D=o.clone().sub(B),weit=D.length(),fig=actors[s.id],tn=Math.tan(cam.fov*Math.PI/360),ta=tn*cam.aspect;let d=Math.max(2.3,s.r/((fig?.58:.42)*tn)/Math.min(1,cam.aspect*1.2));if(fig)d=Math.min(d,weit*.72);if(d>weit*.85)return;D.normalize();
+function blick(s,offen){if(ending||fotoK||!til?.g.visible||halt)return;const B=cam.position,o=V3(...s.p),D=o.clone().sub(B),weit=D.length(),fig=actors[s.id],tn=Math.tan(cam.fov*Math.PI/360),ta=tn*cam.aspect;let d=Math.max(2.3,s.r/((fig?.58:.42)*tn)/Math.min(1,cam.aspect*1.2));if(fig)d=Math.min(d,weit*.72);if(d>weit*.85)return;D.normalize();
  const Z=s.bk?V3(...s.bk):o.clone().addScaledVector(D,-d);if(s.bk)D.copy(o).sub(Z).normalize();const n2=(Z.x-B.x)**2+(Z.z-B.z)**2+1e-6,G=s.bk?D:cam.getWorldDirection(V3()),gier=v=>Math.atan2(v.x,v.z),nick=v=>Math.asin(v.y),bis=(a,b,m)=>{const q=Math.atan2(Math.sin(a-b),Math.cos(a-b));return a-clamp(q,-m,m)};
  // Gegenstand darf seitlich im Bild sitzen, damit man am Raumende nicht ins Leere schaut
- const y=bis(gier(D),gier(G),Math.atan((scn.d.indoor||INNEN[cur]?.76:.36)*ta)),n=bis(nick(D),nick(G),Math.atan(.24*tn)),K=V3(Math.sin(y)*Math.cos(n),Math.sin(n),Math.cos(y)*Math.cos(n)),weg=[];
+ const y=bis(gier(D),gier(G),Math.atan((cam.aspect<1?.3:scn.d.indoor||INNEN[cur]?.76:.36)*ta)),n=bis(nick(D),nick(G),Math.atan(.24*tn)),K=V3(Math.sin(y)*Math.cos(n),Math.sin(n),Math.cos(y)*Math.cos(n)),weg=[];
  // Wer im Weg steht, wird fuer die Nahaufnahme ausgeblendet, dann mit hartem Schnitt
- for(const a of[til,...Object.values(actors)]){if(a.id==s.id||!a.g.visible)continue;const q=a.g.position,w=BR[a.id]||.7,t=clamp(((q.x-B.x)*(Z.x-B.x)+(q.z-B.z)*(Z.z-B.z))/n2,0,1),x=q.x-Z.x,z=q.z-Z.z,vor=x*Math.sin(y)+z*Math.cos(y),quer=x*Math.cos(y)-z*Math.sin(y),oq=(o.x-Z.x)*Math.cos(y)-(o.z-Z.z)*Math.sin(y),ov=(o.x-Z.x)*Math.sin(y)+(o.z-Z.z)*Math.cos(y);
+ if(!offen)for(const a of[til,...Object.values(actors)]){if(a.id==s.id||!a.g.visible)continue;const q=a.g.position,w=BR[a.id]||.7,t=clamp(((q.x-B.x)*(Z.x-B.x)+(q.z-B.z)*(Z.z-B.z))/n2,0,1),x=q.x-Z.x,z=q.z-Z.z,vor=x*Math.sin(y)+z*Math.cos(y),quer=x*Math.cos(y)-z*Math.sin(y),oq=(o.x-Z.x)*Math.cos(y)-(o.z-Z.z)*Math.sin(y),ov=(o.x-Z.x)*Math.sin(y)+(o.z-Z.z)*Math.cos(y);
   if(Math.hypot(B.x+(Z.x-B.x)*t-q.x,B.z+(Z.z-B.z)*t-q.z)<w+.3||vor>-.3&&vor<3&&Math.abs(quer)<vor*ta+w||vor>0&&vor<ov-.2&&Math.abs(quer/vor-oq/ov)<w/vor+s.r*.7/ov)weg.push(a)}
  schau={s,Z,o:K.multiplyScalar(5).add(Z),weg};if(weg.length){for(const a of weg)a.g.visible=false;dlS=1;DP.copy(Z);DL.copy(schau.o)}}
 const INNEN={office:1,praxis:1,lobby:1,amt:1};
+// Belohnende Momente bekommen eine kurze eigene Einstellung: Ort, Ausschnitt, Dauer, Verzoegerung, offen = Tilda bleibt im Bild
+const ZEIG={anzeige:[[-.15,3.4,-3],.46,1.9],uhr:[[2.5,3.75,-3.1],.62,2.7,.3],lade:[[-2.35,2.0,-2.6],.62,1.9],fass:[[3.9,.95,.8],.66,2.3,0,1],boing:[[8.0,2.0,-.6],.9,1.7,0,1],fisch:[[3.0,1.35,.4],.42,2.2],dreh:[[-1.25,1.25,-1.8],.5,2.0],spin:[[5.6,1.05,-.4],.66,2.1,0,1]};
+for(const k in ZEIG){const f0=g[k],[p,r,d,v,offen]=ZEIG[k];if(!f0)throw Error('ZEIG '+k);g[k]=(...a)=>{const los=()=>{if(ending||schau||!busy)return;schauEnde();blick({id:'zeig',p,r},offen);const m=schau;wait(d).then(()=>{if(m&&schau===m)schauEnde()})};if(v&&(!TEST||window.ECHT))setTimeout(los,v*1000);else los();return f0(...a)}}
 function schauEnde(){if(!schau)return;if(schau.weg.length){for(const a of schau.weg)a.g.visible=true;dlS=0}schau=null}
 function regie(dt,B){P0.copy(DP);L0.copy(DL);if(!busy){pk=dlP=null;dlM=0}else if(!$('ask').hidden)dlM=Math.max(dlM,Math.max(0,$('ask').offsetHeight-$('bar').offsetHeight)/cH);dlC=dlS<.05?dlM:lerp(dlC,dlM,1-Math.exp(-dt*3));const an=(speaker||!$('ask').hidden)&&!ending&&!fotoK&&til&&til.g.visible;if(an)dlT=T;const ziel=schau&&busy?1:busy&&T-dlT<1.1&&!ending&&!fotoK?(pk?1:halt?0:speaker==til||dlS?.3:0):0;dlS=lerp(dlS,ziel,1-Math.exp(-dt*(ziel>dlS?3.4:2.6)));if(dlS<.003){dlS=0;return 0}
  if(ziel&&schau){DP.copy(schau.Z);DL.copy(schau.o);dlP=schau}else if(ziel){if(speaker==til||speaker==pk)wr=speaker;const solo=pk?.id=='tusche'?(wr==til?til:pk):null,L=solo?[solo]:pk?[til,pk]:[til],C=V3();for(const a of L)C.addScaledVector(a.g.position,1/L.length);C.y=0;const D0=V3().copy(B).sub(C);D0.y=0;const weit=D0.length();D0.normalize();const tn=Math.tan(cam.fov*Math.PI/360),ta=tn*cam.aspect,bl=scn.d.stoer||[];
@@ -582,5 +585,5 @@ const atmen=()=>new Promise(r=>setTimeout(r,16));let rest=Promise.resolve(),fert
  balken=()=>{let a=0;for(const n of erst)a+=Math.min(da[n]||0,GR[n]||3e5);bal(.05+.8*a/su)};await Promise.all(erst.map(model));balken=null;bal(.88);await atmen();rest=(async()=>{await bereit;await makeIcons();for(const n of['items2','items3','moon','falter']){await model(n);await atmen()}for(const s of['take','click','step0','step1','step2','door','good'])load(`audio/${s}.mp3`);(async()=>{for(const w in VN)await vfile(w).catch(()=>{})})()})();rest.catch(()=>{});til=tilA=A('tilda',models.tilda);knA=A('knips',models.knips);mus.n='x';await enter('harbor');mus={};til.g.position.set(.25,0,1.0);til.g.rotation.y=.1;
  bal(1);clearInterval(lt);if(!TEST){step(.02);draw()}$('lade').classList.add('weg');setTimeout(()=>$('lade').hidden=true,700);$('ladt').hidden=true;$('knoepfe').hidden=false;fertig();if(TEST)await rest;$('bStart').disabled=$('bCh2').disabled=$('bCh3').disabled=$('bCh4').disabled=false;if(store.get()?.s){$('bCont').hidden=false}
  window.claude?.hot?.snapshot?.(()=>started&&!ending?{ch:CH,F:{...F},inv:[...inv],s:cur,p:[til.g.position.x,til.g.position.z]}:null);
- if(TEST)window.G={doVerb,Z:()=>Z,icons:()=>icons,swap,sky,pl:()=>til.id,say,emo,g,setQ:q=>{Q=q;quality()},R,info:()=>({calls:R.info.render.calls,tri:R.info.render.triangles}),LOG,step,draw,act,enter,begin,S,cam,spots:()=>spots().map(s=>s.id),spot:i=>spots().find(s=>s.id==i),combine:(a,b)=>g.combine(a,b),st:()=>({F,inv,cur,busy,ending}),til,night,actors,hint:()=>g.hint(),setF:o=>Object.assign(F,o),hud,hit,proj};else loop();
+ if(TEST)window.G={busyAn:()=>busy++,doVerb,Z:()=>Z,icons:()=>icons,swap,sky,pl:()=>til.id,say,emo,g,setQ:q=>{Q=q;quality()},R,info:()=>({calls:R.info.render.calls,tri:R.info.render.triangles}),LOG,step,draw,act,enter,begin,S,cam,spots:()=>spots().map(s=>s.id),spot:i=>spots().find(s=>s.id==i),combine:(a,b)=>g.combine(a,b),st:()=>({F,inv,cur,busy,ending}),til,night,actors,hint:()=>g.hint(),setF:o=>Object.assign(F,o),hud,hit,proj};else loop();
  $('fade').style.opacity=0;try{const q=sessionStorage.getItem('ms_start');sessionStorage.removeItem('ms_start');if(q){const d=JSON.parse(q);begin(d.ch?d:null)}}catch{}}catch(e){console.error(e);$('fade').style.opacity=0;$('lt').textContent='Laden fehlgeschlagen. Bitte die Seite neu laden.'}})();
