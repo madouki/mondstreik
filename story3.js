@@ -126,7 +126,7 @@ strand:{title:"Strand",file:"strand",music:()=>F.cool?"strandflott":"strand",tag
     if(n%4==3) return say(["X","Wissen Sie, was das Schönste an der Reise war?"],["T","Was denn?"],["X","Der Wald. Der Wolf hat so schön geweint."],["T","Das wird ihn freuen. Oder zerstören.","cam"]);
     return say(["X","Bitte an den Absender zurück. Ich habe zu Hause das Licht angelassen."],["T","Sie sind ein Paket!","angry"],["X","Eben. Portofrei."]) },
    items:{karte:()=>say(["X","Eine Karte! Durch das Loch bitte! Oh. Da bin ja ich drauf."]),cocktail:()=>say(["X","Haben Sie auch einen Strohhalm? Mindestens vierzig Zentimeter."]),kabeljau:()=>say(["X","Ist das die Klimaanlage? Herrlich!"])}},
-  {id:"schild",n:"Schild",p:[-1.6,1.25,-2.95],r:.5,w:[-2.0,-1.9],v:"Lesen",look:()=>say(["T","»Meer. Bitte Abstand halten.« Es ist nicht klar, für wen das Schild gedacht ist."]),use:()=>say(["T","Das Meer hat es gelesen. Es kommt trotzdem jeden Tag ein bisschen näher.","shock"])},
+  {id:"schild",n:"Schild",p:[-1.6,1.25,-2.95],bk:[0.10,1.70,-0.55],r:.5,w:[-2.0,-1.9],v:"Lesen",look:()=>say(["T","»Meer. Bitte Abstand halten.« Es ist nicht klar, für wen das Schild gedacht ist."]),use:()=>say(["T","Das Meer hat es gelesen. Es kommt trotzdem jeden Tag ein bisschen näher.","shock"])},
   {id:"toLobby",n:"Ins Hotel zur Ebbe",p:[8.4,1.2,-2.7],r:.95,w:[7.5,-1.2],exit:"lobby"}]},
 lobby:{title:"Hotel zur Ebbe",file:"lobby",music:"lobby",indoor:1,spawn:[-3,.8],from:{strand:[-3.2,.7]},lampK:.85,lamps:[[.9,3.0,-.2],[-2.4,2.2,-.9],[2.6,2.6,1.4]],
  cam:{p:[.1,2.7,6.6],t:[.1,1.5,-2],fov:41,track:[-.7,.7]},walk:[-3.8,2.7,-.4,2.2],blocks:[[.9,-1.0,.6],[-.2,-1.1,.6],[2.0,-1.0,.6]],
