@@ -128,7 +128,7 @@ strand:{title:"Strand",file:"strand",music:()=>F.cool?"strandflott":"strand",tag
    items:{karte:()=>say(["X","Eine Karte! Durch das Loch bitte! Oh. Da bin ja ich drauf."]),cocktail:()=>say(["X","Haben Sie auch einen Strohhalm? Mindestens vierzig Zentimeter."]),kabeljau:()=>say(["X","Ist das die Klimaanlage? Herrlich!"])}},
   {id:"schild",n:"Schild",p:[-1.6,1.25,-2.95],r:.5,w:[-2.0,-1.9],v:"Lesen",look:()=>say(["T","»Meer. Bitte Abstand halten.« Es ist nicht klar, für wen das Schild gedacht ist."]),use:()=>say(["T","Das Meer hat es gelesen. Es kommt trotzdem jeden Tag ein bisschen näher.","shock"])},
   {id:"toLobby",n:"Ins Hotel zur Ebbe",p:[8.4,1.2,-2.7],r:.95,w:[7.5,-1.2],exit:"lobby"}]},
-lobby:{title:"Hotel zur Ebbe",file:"lobby",music:"lobby",indoor:1,spawn:[-3,.8],from:{strand:[-3.2,.7]},lamps:[[.9,3.0,-.2],[-2.4,2.4,-1.4],[2.9,1.5,.8]],
+lobby:{title:"Hotel zur Ebbe",file:"lobby",music:"lobby",indoor:1,spawn:[-3,.8],from:{strand:[-3.2,.7]},lampK:.85,lamps:[[.9,3.0,-.2],[-2.4,2.2,-.9],[2.6,2.6,1.4]],
  cam:{p:[.1,2.7,6.6],t:[.1,1.5,-2],fov:41,track:[-.7,.7]},walk:[-3.8,2.7,-.4,2.2],blocks:[[.9,-1.0,.6],[-.2,-1.1,.6],[2.0,-1.0,.6]],
  actors:[["stelz",[.95,.12,-1.95],-4,1]],
  spots:[
@@ -147,7 +147,7 @@ lobby:{title:"Hotel zur Ebbe",file:"lobby",music:"lobby",indoor:1,spawn:[-3,.8],
   {id:"toStrand",n:"Zurück an den Strand",p:[-3.95,1.1,.6],r:.75,w:[-3.4,.7],exit:"strand"}]},
 harbor:{title:"Hafen von Quallenau",file:"harbor",music:"hafennacht",spawn:[1.6,-.9],from:{},dark:.92,kaese:1,rohr:[-.95,-1.0,0],
  cam:{p:[1.6,4.5,12.2],t:[1.6,1.6,-2.2],fov:37,track:[-2.6,3.4]},
- walk:[-2.15,10.2,-4.1,4.2],blocks:[[2.0,-2.8,1.15],[3.2,-2.9,1.15],[6.1,-.75,.95],[4.85,-3.5,.75],[.6,-3.35,.8],[10.2,-2.8,2.5],[9.2,2.1,.75],[-1.2,3.4,.45],[7.6,1.2,.25],[-1.75,-4.7,.3],[4.9,-3.3,.3],[-.95,-1.0,.45],[5.9,2.2,.5]],
+ walk:[-2.15,10.2,-4.1,4.2],blocks:[[2.0,-2.8,1.15],[3.2,-2.9,1.15],[6.1,-.75,.95],[4.85,-3.5,.75],[.6,-3.35,.8],[10.2,-2.8,2.5],[9.2,2.1,.75],[-1.2,3.4,.45],[7.6,1.2,.25],[-1.75,-4.7,.3],[4.9,-3.3,.3],[-.95,-1.0,.45],[5.9,2.2,.5],[5.0,3.6,.5]],
  actors:[["tusche",[-4.6,-1.38,1.5],62,1.0],["falter",[5.9,0,2.2],-50,1]],
  spots:[
   {id:"tusche",n:"Fräulein Tusche",p:[-4.6,-.7,1.5],r:.85,w:[-1.9,1.7],v:"Reden",look:()=>say(["K","Fräulein Tusche. Unangemeldete Kunst. Ich drücke seit Wochen ein Auge zu. Es ist das mit dem Monokel."]),use:async()=>{
