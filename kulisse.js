@@ -1,7 +1,7 @@
 // Kulissen, die auch reagieren: Kapitel:Schauplatz -> [id, Name, Punkt, Radius, Laufziel, Verb, Ansehen, Anfassen]. Kein Raetsel haengt daran, "Umschauen" zeigt sie nicht an.
 export const KULISSE={
 "1:harbor":[
- ["tafel","Kreidetafel",[5.0,.55,3.6],.5,[4.3,3.4],"Lesen",[["T","»Heute: Ebbe. Morgen: auch.« Endlich mal eine ehrliche Speisekarte."]],[["T","Ich schreibe »Übermorgen: Mond« dazu. Man muss Ziele haben.","smug"]]],
+ ["tafel","Kreidetafel",[3.3,.55,3.75],.5,[2.5,3.3],"Lesen",[["T","»Heute: Ebbe. Morgen: auch.« Endlich mal eine ehrliche Speisekarte."]],[["T","Ich schreibe »Übermorgen: Mond« dazu. Man muss Ziele haben.","smug"]]],
  ["bootshaus","Bootshaus",[12.4,1.7,-2.2],.95,[10.0,.6],"Öffnen",[["T","»Boote. Ehemals.« Jetzt wohnen da Bretter mit Erinnerungen.","sad"]],[["T","Abgeschlossen. Innen hustet ein Ruderboot."]]],
  ["reusen","Hummerkörbe",[10.95,.45,.3],.5,[10.0,.7],"Nehmen",[["T","Hummerkörbe. Ohne Meer sind das nur sehr strenge Handtaschen.","roll"]],[["K","Finger weg! Da wohnt mein Vetter drin!","angry"],["T","Er heißt Hummer?"],["K","Er heißt Rüdiger!","sad"]]]],
 "1:office":[

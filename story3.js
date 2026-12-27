@@ -147,7 +147,7 @@ lobby:{title:"Hotel zur Ebbe",file:"lobby",music:"lobby",indoor:1,spawn:[-3,.8],
   {id:"toStrand",n:"Zurück an den Strand",p:[-3.95,1.1,.6],r:.75,w:[-3.4,.7],exit:"strand"}]},
 harbor:{title:"Hafen von Quallenau",file:"harbor",music:"hafennacht",spawn:[1.6,-.9],from:{},dark:.92,kaese:1,rohr:[-.95,-1.0,0],
  cam:{p:[1.6,4.5,12.2],t:[1.6,1.6,-2.2],fov:37,track:[-2.6,3.4]},
- walk:[-2.15,10.2,-4.1,4.2],blocks:[[2.0,-2.8,1.15],[3.2,-2.9,1.15],[6.1,-.75,.95],[4.85,-3.5,.75],[.6,-3.35,.8],[10.2,-2.8,2.5],[9.2,2.1,.75],[-1.2,3.4,.45],[7.6,1.2,.25],[-1.75,-4.7,.3],[4.9,-3.3,.3],[-.95,-1.0,.45],[5.9,2.2,.5],[5.0,3.6,.5]],
+ walk:[-2.15,10.2,-4.1,4.2],blocks:[[2.0,-2.8,1.15],[3.2,-2.9,1.15],[6.1,-.75,.95],[4.85,-3.5,.75],[.6,-3.35,.8],[10.2,-2.8,2.5],[9.2,2.1,.75],[-1.2,3.4,.45],[7.6,1.2,.25],[-1.75,-4.7,.3],[4.9,-3.3,.3],[-.95,-1.0,.45],[5.9,2.2,.5],[3.3,3.75,.5]],
  actors:[["tusche",[-4.6,-1.38,1.5],62,1.0],["falter",[5.9,0,2.2],-50,1]],
  spots:[
   {id:"tusche",n:"Fräulein Tusche",p:[-4.6,-.7,1.5],r:.85,w:[-1.9,1.7],v:"Reden",look:()=>say(["K","Fräulein Tusche. Unangemeldete Kunst. Ich drücke seit Wochen ein Auge zu. Es ist das mit dem Monokel."]),use:async()=>{
