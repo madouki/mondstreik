@@ -102,10 +102,10 @@ const LOOPS={};fetch('audio/loops.json').then(r=>r.json()).then(j=>Object.assign
 const schleife=(s,n)=>{s.loop=true;const L=LOOPS[n];if(L&&s.buffer.duration>L+.15){s.loopStart=.1;s.loopEnd=.1+L}};
 const load=u=>bufs[u]??=fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject(u)).then(b=>AC.decodeAudioData(b)).catch(()=>null);
 const hash=s=>{let x=5381;for(const c of s)x=(Math.imul(x,33)^c.codePointAt(0))>>>0;return x.toString(16)};
-// Stimmen: je Figur eine Datei mit aneinandergehaengten MP3s, voices.json nennt Figur, Start und Laenge
+// Stimmen: je Figur eine Datei mit aneinandergehaengten MP3s, sprache.json nennt Figur, Start und Laenge
 const VN={S:'schleich',L:'pluto',O:'tako',G:'stelz',W:'wolf',B:'biber',Q:'frosch',P:'pilze',Y:'tuer',X:'paket',T1:'tilda1',T0:'tilda0',K:'knips',D:'tusche',F:'falter',M:'mond',T2:'tilda2',T3:'tilda3',T4:'tilda4'},vf={};let vi;
-const vfile=w=>vf[w]??=fetch(`audio/stimme-${VN[w]}.mp3`).then(r=>r.arrayBuffer());
-async function voice(h){try{vi??=fetch('voices.json').then(r=>r.json());const[w,o,n]=(await vi)[h];return await AC.decodeAudioData((await vfile(w)).slice(o,o+n))}catch(e){return null}}
+const vfile=w=>vf[w]??=fetch(`audio/sprache-${VN[w]}.mp3`).then(r=>r.arrayBuffer());
+async function voice(h){try{vi??=fetch('sprache.json').then(r=>r.json());const[w,o,n]=(await vi)[h];return await AC.decodeAudioData((await vfile(w)).slice(o,o+n))}catch(e){return null}}
 async function sfx(n,g=1){const b=await load(`audio/${n}.mp3`);if(!b)return;const s=AC.createBufferSource(),q=AC.createGain();q.gain.value=g;s.buffer=b;if(/^(step|holz|sand|gras|door|take|gull|knarz|cloth|crank)/.test(n))s.playbackRate.value=.94+Math.random()*.12;s.connect(q).connect(bus.s);s.start();return s}
 let mus={},duck=1;
 const mf=AC.createBiquadFilter();mf.type='lowpass';mf.frequency.value=19000;mf.connect(bus.m);const POS={};setInterval(()=>{const zu=!!document.querySelector('.panel:not([hidden])');if(zu!=mf.zu){mf.zu=zu;mf.frequency.setTargetAtTime(zu?620:19000,AC.currentTime,.12)}},200);
