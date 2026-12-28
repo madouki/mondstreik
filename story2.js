@@ -24,7 +24,7 @@ g.tasks=()=>{ const t=[[!!F.plan,"Eine Urlaubsvertretung für den Mond finden"]]
 g.hint=()=>{
  if(!F.plan) return "Rede mit dem Wolf auf der Bank. Er hört nachts viel und hat eine Idee.";
  if(has("kaesemond")) return "Die Birke rechts ist herrlich biegsam. Benutze den Käsemond mit ihr.";
- if(!has("leuchtpilz")&&!has("gluehkaese")) return "Die Pilze vorne im Wald leuchten nur, wenn sie lachen. Nimm immer den schlechtesten Witz.";
+ if(!has("leuchtpilz")&&!has("gluehkaese")) return F.lit?"Die Pilze leuchten. Nimm dir einen mit, sie sind gerade gut gelaunt.":"Die Pilze vorne im Wald leuchten nur, wenn sie lachen. Nimm immer den schlechtesten Witz.";
  if(!has("kaeselaib")&&!has("gluehkaese")){
   if(!F.healed){
    if(!F.käse) return "In der Praxis von Dr. Plombe steht ein riesiger Käse. Frag ihn, was er dafür will.";

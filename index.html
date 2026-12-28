@@ -44,7 +44,8 @@ html.tv .pt span{font-size:23px}html.tv #inv p{font-size:22px}#zeig.auf{opacity:
 #rett{position:fixed;inset:0;margin:0;z-index:20;display:grid;place-items:center;background:#170b33;color:#ffc233;font-size:28px}
 html.tv #vig{display:none}html.tv #top{top:26px;right:36px}html.tv #bar{padding-left:36px;padding-right:36px;padding-bottom:20px}#tvh{display:none}html.tv #tvh,html.pad #tvh{display:block}html.tv #gq option[value="3"]{display:none}
 @media(min-height:900px){html.tv #bar{height:204px;grid-template-columns:560px minmax(0,1fr);grid-template-rows:42px minmax(0,1fr)}html.tv #lab{font-size:30px;line-height:42px}html.tv #verbs button{font-size:27px}html.tv #inv button{width:104px;height:104px}html.tv #top button{font-size:25px;padding:5px 20px}html.tv #sub{font-size:36px;max-width:1180px}html.tv #ask{min-height:204px}html.tv #ask button{font-size:27px}html.tv #title button{font-size:29px}html.tv #title p{font-size:26px;max-width:640px}html.tv #title #tvt{font-size:21px}html.tv .panel{font-size:24px}html.tv .panel button{font-size:23px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#top #bNote.ruf{border-color:#ffd75e;color:#ffe9a8;animation:ruf 1.6s ease-in-out infinite alternate}@keyframes ruf{to{box-shadow:inset 0 3px 0 #8a55bd,inset 0 -4px 0 #35174f,0 0 18px 4px #ffd75ecc}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#top #bNote.ruf{animation:none}}
 [hidden]{display:none!important}
 </style></head><body>
 <canvas id="c" aria-label="Spielszene"></canvas><div id="vig"></div>

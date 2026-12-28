@@ -26,24 +26,25 @@ g.combine=async(a,b)=>{ const is=(x,y)=>(a==x&&b==y)||(a==y&&b==x);
  if(is("kabeljau","brause")) return say(["T","Prickelnder Fisch. Der wäre dann auch noch gut gelaunt.","shock"]);
  await g.nope() };
 g.tasks=()=>{ const t=[[!!F.mond,"Mit dem Mond reden. Er liegt nicht zu übersehen herum."]]; if(F.mond){ t.push([!!F.knips,"Jemanden in Quallenau erreichen. Da steht so ein Rohr."]); t.push([!!F.cool,"Etwas Eiskaltes für den Sonnenbrand"]); t.push([!!F.duel,"Den Mond aus dem Hotel auschecken"]); t.push([!!F.cut,"Das Bändchen von der Nase schneiden"]); t.push([any("vulkan"),"Etwas, das ordentlich Auftrieb gibt"]); t.push([false,"Mond zurück an den Himmel, bevor der Käse runterkommt"]) } return t };
-g.hint=()=>{ const k=K(), bei=(i,t)=>has(i)?t:"Das Richtige hat gerade "+(k?"Tilda":"Knips")+" in der Tasche. Wechsle die Figur und schick es mit der Rohrpost.", als=(w,t)=>(k==(w=="K"))?t:"Wechsle zu "+(w=="K"?"Knips":"Tilda")+". "+t;
+g.hint=()=>{ const k=K(), bei=(i,a,b)=>{ const h=has(i)==k; return (h==k?"":"Wechsle zu "+(h?"Knips":"Tilda")+". ")+(h?a:b) }, als=(w,t)=>(k==(w=="K"))?t:"Wechsle zu "+(w=="K"?"Knips":"Tilda")+". "+t;
  if(!F.mond) return "Rede mit dem Mond auf der großen Liege.";
  if(!F.knips) return "Das Messingrohr am Strand ist eine Rohrpost. Benutze sie.";
  if(!F.cool){
-  if(any("kabeljau")) return k?bei("kabeljau","Schick den Kabeljau mit der Rohrpost zu Tilda."):bei("kabeljau","Leg dem Mond den gefrorenen Kabeljau auf den Sonnenbrand.");
-  if(any("zollok")) return k?bei("zollok","Benutze das unterschriebene Formular mit der beschlagnahmten Kiste."):bei("zollok","Schick das unterschriebene Formular mit der Rohrpost zu Knips.");
-  if(any("zollform")) return k?bei("zollform","Schick das Formular mit der Rohrpost zu Tilda. Der Mond muss unterschreiben."):bei("zollform","Lass den Mond das Formular unterschreiben.");
+  if(any("kabeljau")) return bei("kabeljau","Schick den Kabeljau mit der Rohrpost zu Tilda.","Leg dem Mond den gefrorenen Kabeljau auf den Sonnenbrand.");
+  if(any("zollok")) return bei("zollok","Benutze das unterschriebene Formular mit der beschlagnahmten Kiste.","Schick das unterschriebene Formular mit der Rohrpost zu Knips.");
+  if(any("zollform")) return bei("zollform","Schick das Formular mit der Rohrpost zu Tilda. Der Mond muss unterschreiben.","Lass den Mond das Formular unterschreiben.");
   return als("K","In der beschlagnahmten Kiste ist etwas Eiskaltes. Das passende Formular liegt im Zollhäuschen.") }
  if(!F.duel) return als("T","Rede im Hotel mit der Direktorin und fordere sie zum Reklamieren heraus. Die richtige Antwort reimt sich auf ihren Satz.");
- if(!F.cut){ if(any("zange")) return k?bei("zange","Schick die Zollzange mit der Rohrpost zu Tilda."):bei("zange","Benutze die Zollzange mit dem Bändchen an der Nase des Mondes."); return als("K","Im Zollhäuschen liegt noch eine Zange, die alles schneidet.") }
- if(any("vulkan")) return k?bei("vulkan","Schick den Cocktail zu Tilda."):bei("vulkan","Gib dem Mond den Blubberblitz. Und dann geh einen Schritt zurück.");
+ if(!F.cut){ if(any("zange")) return bei("zange","Schick die Zollzange mit der Rohrpost zu Tilda.","Benutze die Zollzange mit dem Bändchen an der Nase des Mondes."); return als("K","Im Zollhäuschen liegt noch eine Zange, die alles schneidet.") }
+ if(any("vulkan")) return bei("vulkan","Schick den Blubberblitz mit der Rohrpost zu Tilda.","Gib dem Mond den Blubberblitz. Und dann geh einen Schritt zurück.");
  if(!any("brause")){
-  if(any("liebeskarte")) return k?bei("liebeskarte","Gib Fräulein Tusche die Liebeskarte."):bei("liebeskarte","Schick die Liebeskarte mit der Rohrpost zu Knips. Er kennt die Empfängerin.");
-  if(any("karte")) return k?bei("karte","Schick die Karte zurück zu Tilda."):bei("karte","Gib Don Tako die Ansichtskarte. Er ist verliebt, aber er hat kein Papier.");
+  if(any("liebeskarte")) return bei("liebeskarte","Gib Fräulein Tusche die Liebeskarte.","Schick die Liebeskarte mit der Rohrpost zu Knips. Er kennt die Empfängerin.");
+  if(any("karte")) return bei("karte","Schick die Karte zurück zu Tilda.","Gib Don Tako die Ansichtskarte. Er ist verliebt, aber er hat kein Papier.");
   if(!F.tako) return als("T","Rede mit Don Tako an der Bar. Er hat ein gebrochenes Herz. Genauer gesagt drei.");
   return F.ohr?als("T","Im Hotel steht ein Ständer mit Ansichtskarten. Jetzt schaut keiner hin."):als("T","Im Hotel gibt es Ansichtskarten. Die Direktorin passt auf. Vielleicht nervt sie die Klingel.") }
  if(!any("cocktail")) return als("T","Frag Don Tako nach einem Getränk.");
- return has("brause")&&has("cocktail")?"Verbinde das Prickelpulver mit dem Cocktail.":"Das Prickelpulver und der Cocktail müssen in dieselbe Tasche. Die Rohrpost hilft." };
+ if(has("brause")!=has("cocktail")) return "Einer hat das Prickelpulver, der andere den Cocktail. Schick eins davon mit der Rohrpost und misch dann beides zusammen.";
+ return bei("brause","Verbinde das Prickelpulver mit dem Cocktail.","Verbinde das Prickelpulver mit dem Cocktail.") };
 
 /* ---------- Tilda auf der Insel ---------- */
 const talkMond=async()=>{
