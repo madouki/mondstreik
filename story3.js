@@ -130,7 +130,7 @@ strand:{title:"Strand",file:"strand",music:()=>F.cool?"strandflott":"strand",tag
   {id:"toLobby",n:"Ins Hotel zur Ebbe",p:[8.4,1.2,-2.7],r:.95,w:[7.5,-1.2],exit:"lobby"}]},
 lobby:{title:"Hotel zur Ebbe",file:"lobby",music:"lobby",indoor:1,spawn:[-3,.8],from:{strand:[-3.2,.7]},lampK:.85,lamps:[[.9,3.0,-.2],[-2.4,2.2,-.9],[2.6,2.6,1.4]],
  cam:{p:[.1,2.7,6.6],t:[.1,1.5,-2],fov:41,track:[-.7,.7]},walk:[-3.8,2.7,-.4,2.2],blocks:[[.9,-1.0,.6],[-.2,-1.1,.6],[2.0,-1.0,.6]],
- actors:[["stelz",[.95,.12,-1.95],-4,1]],
+ actors:[["stelz",[.95,.12,-1.95],-4,1.16]],
  spots:[
   {id:"stelz",n:"Direktorin von Stelz",p:[.95,2.0,-1.7],r:.62,w:[-.75,.2],v:"Reden",look:()=>say(["T","Ein Flamingo mit Brille, Perlenkette und Klemmbrett. Sie steht auf einem Bein, als wäre das Arbeitsrecht."]),use:talkStelz,
    items:{zollform:()=>say(["G","Fremde Formulare? In meinem Haus? Ich habe eigene, und die sind länger!","angry"]),kabeljau:()=>say(["G","Endlich, der Küchenchef!","happy"],["T","Das ist ein Fisch."],["G","Er wäre der erste mit Erfahrung.","smug"]),zange:()=>say(["G","Legen Sie das weg! Ich habe nur noch dieses eine Bein im Dienst!","shock"]),karte:()=>say(["G","Haben Sie die bezahlt?","angry"],["T","Welche Karte?","cam"])}},

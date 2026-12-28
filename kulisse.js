@@ -31,4 +31,4 @@ export const KULISSE={
  ["neun","Plakat mit Formular neun",[5.4,2.75,1.35],.6,[4.4,1.6],"Lächeln",[["T","»Lächeln ist Formular neun.« Dann habe ich heute schon dreimal schwarz gelächelt.","smug"]],[["T","Ich habe gelächelt. Irgendwo ist ein Aktenordner umgefallen.","cam"]]]],
 "4:himmel":[
  ["ersatz","Ersatzmonde",[-5.75,1.45,.35],.6,[-4.6,1.0],"Nehmen",[["T","Vier Ersatzmonde an Haken. Vollmond, Halbmond, Restposten."]],[["M","Fassen Sie die nicht an! Der Dünne ist mein Urlaubsfoto!","shock"],["T","Sie waren mal dünn?"],["M","Einmal im Monat!","angry"]]],
- ["abendrot","Kiste Abendrot",[3.6,.3,-2.0],.36,[3.9,-.3],"Öffnen",[["T","Eine Kiste Abendrot. Und dahinten steht das Morgenrot. Das ist dieselbe Farbe!"]],[["T","Ich habe hineingeguckt. Jetzt habe ich Sonnenbrand am Auge.","shock"]]]]};
+ ["abendrot","Kiste Abendrot",[3.6,.3,-2.0],.36,[3.9,-.3],"Öffnen",[["T","Eine Kiste Abendrot. Und dahinten steht das Morgenrot. Das ist dieselbe Farbe!"]],[["T","Ich habe hineingeguckt. Jetzt habe ich Sonnenbrand am Auge.","shock"]],[4.55,1.15,.35]]]};
