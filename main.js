@@ -596,7 +596,13 @@ let acc=0,cnt=0,calm=0;function pace(ms){if(CFG.fps){fa=lerp(fa,ms,.06);if(T-fs>
  if(CFG.q!='auto'||busy&&!speaker||ms>400){acc=cnt=0;return}acc+=ms;if(++cnt<40)return;const m=acc/cnt;acc=cnt=0;if(m<24){calm=0;return}if(++calm<2)return;calm=0;
  if(RS>.75)RS-=.15;else if(Q>0){Q--;RS=1;CFG.aq=Q;store.cfg(CFG)}else if(RS>.5)RS-=.1;else return;quality()}
 rettung($('c'),()=>!started||ending?null:PROBE?{ch:CH,F:{...F},inv:[...inv],s:cur,p:[til.g.position.x,til.g.position.z],probe:1}:store.get());
-const pad=controller({ziele:()=>started&&!ending?spots().filter(s=>!s.neben).map(s=>proj(s.p)):[],fest,skip:()=>skip&&started,hoehe:()=>cH,umschau:()=>reveal(),heiss:()=>over&&!fest(),nichts:()=>{if(over){over=null;hud()}},wach:()=>wecken(AC)});
+// Vollbild: auf der Konsole Standard, sonst in den Optionen. Browser erlauben es erst beim ersten Druck, deshalb haengt es an jeder Eingabe, bis es klappt
+const vbAn=()=>CFG.vb??XB,vbD=document,vbE=()=>vbD.fullscreenElement||vbD.webkitFullscreenElement;let vbRuhe=0,vbWar=0;
+function vollbild(){if(!vbAn()||vbRuhe||vbE()||TEST)return;const e=vbD.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(!f)return;try{f.call(e,{navigationUI:'hide'})?.catch?.(()=>{})}catch{}}
+for(const n of['pointerup','keydown'])addEventListener(n,e=>{if(e.isTrusted&&e.code!='Escape')vollbild()},true);
+vbD.addEventListener('fullscreenchange',()=>{if(vbE())vbWar=1;else if(vbWar){vbWar=0;vbRuhe=1}});// selbst verlassen: bis zum naechsten Laden in Ruhe lassen
+$('gv').checked=vbAn();$('gv').onchange=e=>{CFG.vb=e.target.checked;store.cfg(CFG);vbRuhe=0;if(CFG.vb)vollbild();else if(vbE()){vbWar=0;(vbD.exitFullscreen||vbD.webkitExitFullscreen).call(vbD)}};
+const pad=controller({ziele:()=>started&&!ending?spots().filter(s=>!s.neben).map(s=>proj(s.p)):[],fest,skip:()=>skip&&started,hoehe:()=>cH,umschau:()=>reveal(),heiss:()=>over&&!fest(),nichts:()=>{if(over){over=null;hud()}},wach:()=>{wecken(AC);vollbild()}});
 let fa=16,fs=0;function loop(){requestAnimationFrame(loop);const n=performance.now(),ms=n-T0;T0=n;pad(Math.min(.05,ms/1000));if(document.hidden||still)return;step(Math.min(.05,ms/1000));draw();pace(ms)}
 
 const atmen=()=>new Promise(r=>setTimeout(r,16));let rest=Promise.resolve(),fertig;const bereit=new Promise(r=>fertig=r);
