@@ -84,14 +84,14 @@ const talkKnips=async()=>{
   {t:"[Höflich nachfragen]",w:()=>!F.rudeK,f:async()=>{ F.rudeK=1; await say(["T","Sag mal, Knips, bist du so geschlüpft, oder gab es dafür eine Ausbildung?","smug"],["K","Sechs Jahre Fachhochschule für Verweigerung! Mit Auszeichnung! Die Auszeichnung hat man mir verweigert.","happy"],["T","Ich spüre, wie ich älter werde.","roll"]) }},
   {t:"Was machst du ohne Schiffe eigentlich den ganzen Tag?",f:()=>say(["K","Gestern habe ich eine Möwe verzollt. Zweimal. Sie kam zurück.","angry"],["T","Und was kostet eine Möwe?"],["K","Nerven."])},
   {t:"Warum hängt da »Heute geschlossen«?",f:()=>say(["K","Damit die Leute wissen, woran sie sind. Service, Fräulein Zunder!","smug"])},
-  {t:"Weitermachen, Knips.",end:1,f:()=>say(["K","Ich mache immer weiter. Seitwärts, aber weiter."])}]) };
+  {t:"Weitermachen, Knips.",e:"smug",end:1,f:()=>say(["K","Ich mache immer weiter. Seitwärts, aber weiter."])}]) };
 async function fillForm(){
  await say(["K","Dann wollen wir mal. Feld eins: Name des Antragstellers."]);
- await g.quiz([{t:"Mond",ok:1},{t:"Großer Käse",l:["K","Käse ist Formular neunzehn. Noch mal.","angry"]},{t:"Tilda Zunder",l:["K","Sie sind kein Himmelskörper. Bei allem Respekt.","roll"]}]);
+ await g.quiz([{t:"Mond",s:"Der heißt einfach nur Mond.",ok:1},{t:"Großer Käse",s:"Großer Käse.",e:"smug",l:["K","Käse ist Formular neunzehn. Noch mal.","angry"]},{t:"Tilda Zunder",s:"Tilda Zunder. Das bin ich.",l:["K","Sie sind kein Himmelskörper. Bei allem Respekt.","roll"]}]);
  await say(["K","Feld zwei: Beschäftigt seit?"]);
- await g.quiz([{t:"Vier Milliarden Jahren",ok:1},{t:"Letztem Dienstag",l:["K","Dann wäre er noch in der Probezeit."]},{t:"Dem Mittelalter",l:["K","Da war er schon Abteilungsleiter. Bitte ernsthaft."]}]);
+ await g.quiz([{t:"Vier Milliarden Jahren",s:"Seit vier Milliarden Jahren.",ok:1},{t:"Letztem Dienstag",s:"Seit letztem Dienstag.",e:"smug",l:["K","Dann wäre er noch in der Probezeit."]},{t:"Dem Mittelalter",s:"Seit dem Mittelalter.",l:["K","Da war er schon Abteilungsleiter. Bitte ernsthaft."]}]);
  await say(["K","Feld drei, das wichtigste: Grund des Antrags. In drei Worten!"]);
- await g.quiz([{t:"Keine Lust mehr",l:["K","Das schreiben alle. Abgelehnt. Nächster Versuch."]},{t:"Sein Rücken friert",ok:1},{t:"Hat mich angelächelt",l:["K","Rührend. Aber kein Feld dafür."]}]);
+ await g.quiz([{t:"Keine Lust mehr",s:"Keine Lust mehr.",e:"roll",l:["K","Das schreiben alle. Abgelehnt. Nächster Versuch."]},{t:"Sein Rücken friert",s:"Sein Rücken friert.",e:"sad",ok:1},{t:"Hat mich angelächelt",s:"Er hat mich angelächelt.",e:"happy",l:["K","Rührend. Aber kein Feld dafür."]}]);
  await say(["K","Rückseite, dauerhaft unbeheizt. Das ist ja ein Arbeitsschutzfall! Achtung, Ohren zu!","shock"]);
  take("form"); g.stamp(0); await g.wait(1.1); give("stamped"); await say(["K","Ah. Dieses Geräusch. Dafür bin ich geschlüpft.","happy"],["K","Und noch einmal, der Form halber!","smug"]); F.stampface=1; g.stamp(1); await g.wait(.9); await say(["T","Du hast mir ins Gesicht gestempelt!","shock"],["K","Damit sind Sie amtlich. Gültig bis auf Widerruf oder Seife."],["T","Drei Wochen Nachtschicht. Und jetzt bin ich ein Dokument.","cam"]) }
 
@@ -103,9 +103,9 @@ const talkTusche=async()=>{
    if(!F.watered) return say(["D","Tinte? In diesem Zustand? Ich sitze auf dem Trockenen! Eine Künstlerin braucht Wasser bis zum Dekolleté!","angry"]);
    sfx("squirt"); await g.wait(.5); give("ink"); await say(["D","Für dich, mein Engel, einmal Mitternachtsblau. Mit Autogramm."],["T","Das ist Tinte. Das Autogramm ist überall.","roll"]) }},
   {t:"[Ehrliches Kompliment machen]",w:()=>!F.rudeD,f:async()=>{ F.rudeD=1; await say(["T","Für jemanden, der in einer Pfütze wohnt, sind Sie erstaunlich eingebildet.","smug"],["D","Schätzchen, ich habe drei Herzen, und du hast gerade in keinem davon Platz.","angry"],["T","Drei Herzen, acht Arme, null Selbstzweifel. Beneidenswert."]) }},
-  {t:"Sing doch mal etwas!",f:async()=>{ sfx("aria"); await g.wait(3.4); await say(["T","Das war … sehr nass.","cam"],["D","Danke. Das hat die Presse auch geschrieben.","smug"]) }},
+  {t:"Sing doch mal etwas!",e:"happy",f:async()=>{ sfx("aria"); await g.wait(3.4); await say(["T","Das war … sehr nass.","cam"],["D","Danke. Das hat die Presse auch geschrieben.","smug"]) }},
   {t:"Was fehlt dir am meisten?",f:()=>say(["D","Die Flut, natürlich. Sie kam jeden Abend zweimal und ist nie vor der Pause gegangen."])},
-  {t:"Bravo. Ich muss los.",end:1,f:()=>say(["D","Geh nur! Alle gehen. Außer mir. Ich klebe fest.","sad"])}]) };
+  {t:"Bravo. Ich muss los.",e:"smug",end:1,f:()=>say(["D","Geh nur! Alle gehen. Außer mir. Ich klebe fest.","sad"])}]) };
 
 const talkFalter=async()=>{
  if(!F.falter){ F.falter=1; await say(["F","Willkommen im Fundbüro. Was haben Sie verloren? Schirm? Schlüssel? Den Glauben an die Menschheit? Regal vier.","smug"],["T","Eher den Mond.","roll"],["F","Oh, der war nie abgegeben. Das hätte ich gemerkt. Ich hätte ihn angestarrt. Stundenlang."]) }
@@ -118,7 +118,7 @@ const talkFalter=async()=>{
   {t:"[Ein ganz normales Gespräch führen]",w:()=>!F.rudeF,f:async()=>{ F.rudeF=1; await say(["T","Mal ehrlich, wird man als Motte geboren, oder ist beim Schmetterling einfach das Geld ausgegangen?","smug"],["F","Ich war einmal eine Prinzessin! Dann hat mich jemand geküsst.","sad"],["T","Müsste das nicht andersherum laufen?"],["F","Das habe ich ihm auch gesagt!","angry"]) }},
   {t:"Was ist in der Kiste »Verlorene Geduld«?",f:()=>say(["F","Geduldsfäden. Meist gerissen. Eltern, Lehrer, ein ganzer Gemeinderat."])},
   {t:"Sie schauen immer diese Lampe an.",f:()=>say(["F","Welche Lampe? Ich schaue keine … sie ist so schön rund.","shock"],["T","Frau Falter?","roll"],["F","Hm? Ach, Sie sind ja noch da."])},
-  {t:"Ich lasse Sie zwei mal allein.",end:1,f:()=>say(["F","Diskret. Das schätze ich."])}]) };
+  {t:"Ich lasse Sie zwei mal allein.",e:"smug",end:1,f:()=>say(["F","Diskret. Das schätze ich."])}]) };
 
 return {start:"harbor",scenes:{
 harbor:{title:"Hafen von Quallenau",file:"harbor",music:()=>F.moon?"hafenswing":"harbor",spawn:[0,1.2],from:{office:[7.4,.4],tower:[-1.2,-3.6]},stoer:[[-1.7,3.6,.2],[7.94,1.2,.2]],

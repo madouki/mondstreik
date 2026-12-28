@@ -50,29 +50,29 @@ const talkWolf=async()=>{
 const talkBiber=async()=>{
  if(!F.biber){ F.biber=1; await say(["B","Der Nächste, bitte! Mund auf! Weiter! Noch weiter! Danke, das war nur Neugier.","happy"],["T","Ich bin keine Patientin."],["B","Das sagen sie alle, bevor ich den Bohrer finde.","smug"]) }
  await ask([
-  {t:"Wohnte hier nicht mal jemand anderes?",f:()=>say(["B","Die Vorbesitzerin hatte ein Ofenproblem. Ich habe alles saniert. Der Lebkuchen ist raus, das Knäckebrot ist drin."],["T","Und die Kinder?"],["B","Kommen nicht mehr. Seltsam, nicht wahr?","sad"])},
+  {t:"Wohnte hier nicht mal jemand anderes?",e:"roll",f:()=>say(["B","Die Vorbesitzerin hatte ein Ofenproblem. Ich habe alles saniert. Der Lebkuchen ist raus, das Knäckebrot ist drin."],["T","Und die Kinder?"],["B","Kommen nicht mehr. Seltsam, nicht wahr?","sad"])},
   {t:"Was kostet der Käse da?",w:()=>!F.healed&&!F.käse,f:async()=>{ F.käse=1; save(); await say(["B","Der ist unverkäuflich! Mein Lockmittel. Käse ist gut für die Zähne. Nur lockt er keinen.","angry"],["T","Und wenn ich dir einen Patienten bringe?"],["B","Einen echten? Mit Zähnen? Dann gehört der Käse dir. Mit Schleife.","shock"]) }},
   {t:"Hast du eine Gratisprobe?",w:()=>!has("paste")&&!F.polished,f:async()=>{ await say(["B","Selbstverständlich! Zahnpasta »Blitz«. Putzt alles. Zähne, Silber, Erinnerungen.","happy"]); sfx("take"); give("paste") }},
   {t:"[Etwas Nettes über seine Zähne sagen]",w:()=>!F.rudeB,f:async()=>{ F.rudeB=1; await say(["T","Mit den Dingern könntest du einen Brief öffnen. In der Nachbarstadt.","smug"],["B","Das ist ein Werkzeug! Damit habe ich studiert! Den Hörsaal habe ich danach gegessen.","angry"],["T","Summa cum Laubholz.","cam"]) }},
-  {t:"Ich nehme jetzt den Käse mit.",w:()=>F.healed&&!F.gotKäse,f:takeCheese},
-  {t:"Ich bin schon weg.",end:1,f:()=>say(["B","Zweimal täglich! Und nach jedem Märchen!"])}]) };
+  {t:"Ich nehme jetzt den Käse mit.",e:"happy",w:()=>F.healed&&!F.gotKäse,f:takeCheese},
+  {t:"Ich bin schon weg.",e:"shock",end:1,f:()=>say(["B","Zweimal täglich! Und nach jedem Märchen!"])}]) };
 async function takeCheese(){ F.gotKäse=1; show("kaese",0); sfx("cloth"); give("kaeselaib"); await say(["B","Versprochen ist versprochen. Grüß ihn von mir. Ich habe ihm nie einen Namen gegeben, das macht es leichter.","sad"],["T","Vierzig Kilo Käse. In die Jackentasche. Wir reden nicht darüber.","cam"]) }
 
 const talkFrosch=async()=>{
  if(!F.frosch){ F.frosch=1; await say(["Q","Halt! Du stehst vor Prinz Quappe dem Ersten, Herrscher über diesen Teich und Teile des Schilfs!","smug"],["T","Du bist ein Frosch."],["Q","Verwunschen! Ein verwunschener Prinz!","angry"],["T","Und was warst du vorher?"],["Q","Kaulquappe."],["T","Ah.","cam"]) }
  await ask([
-  {t:"Muss ich dich jetzt küssen?",f:()=>say(["Q","Untersteh dich! Letzte Woche waren es drei! Eine hatte Lippenherpes!","shock"],["T","Ich bin noch nie so gern abgewiesen worden.","happy"])},
+  {t:"Muss ich dich jetzt küssen?",e:"roll",f:()=>say(["Q","Untersteh dich! Letzte Woche waren es drei! Eine hatte Lippenherpes!","shock"],["T","Ich bin noch nie so gern abgewiesen worden.","happy"])},
   {t:"Gib mir bitte die Schlafmütze.",w:()=>!F.gotCap,f:async()=>{ if(F.polished) return giveCap(); F.froschwill=1; await say(["Q","Das ist meine Flagge! Ein Reich braucht eine Flagge! Meine Krone glänzt ja schon nicht mehr.","sad"],["T","Und wenn sie wieder glänzt?"],["Q","Dann wird jeder auf die Krone schauen und keiner auf die Flagge. Du bist klug für jemanden mit Beinen.","smug"]) }},
   {t:"[Ihm huldigen]",w:()=>!F.rudeQ,f:async()=>{ F.rudeQ=1; await say(["T","Oh großer König der Pfütze, Beherrscher der Mücken, Gebieter über nichts!","smug"],["Q","Na bitte. Es geht doch.","happy"],["T","Er hat es nicht gemerkt.","cam"]) }},
   {t:"Regierst du hier allein?",f:()=>say(["Q","Ich habe ein Parlament. Vierhundert Mücken. Gestern habe ich es aufgelöst.","smug"],["T","Womit?"],["Q","Mit der Zunge."])},
-  {t:"Majestät, ich gehe.",end:1,f:()=>say(["Q","Rückwärts bitte! Und verbeugen! Sie geht einfach. Unerhört.","angry"])}]) };
+  {t:"Majestät, ich gehe.",e:"smug",end:1,f:()=>say(["Q","Rückwärts bitte! Und verbeugen! Sie geht einfach. Unerhört.","angry"])}]) };
 async function polieren(){ take("paste"); F.polished=1; F.wolfcap=1; save(); sfx("squirt"); g.polish(); await g.wait(1.2); await say(["Q","Sie glänzt! Ich kann mich darin sehen! Bin das ich? Ich bin ja grün!","shock"],["T","Das ist jetzt der Moment, wo du es erfährst?","cam"]); if(!F.gotCap) await giveCap() }
 async function giveCap(){ F.gotCap=1; show("schlafmuetze",0); give("nachtmuetze"); save(); await say(["Q","Nimm den Lappen. Ein Prinz mit so einer Krone braucht keine Flagge.","smug"]) }
 
 const jokes=[
- {q:["P","Erzähl uns einen Witz! Aber einen schlechten! Einen richtig schlechten!","happy"],o:[{t:"Eine feinsinnige Bemerkung über das Wetter",l:["P","Buh! Zu klug! Runter von der Lichtung!","angry"]},{t:"Was ist braun und klebt? Ein Stock.",ok:1},{t:"Ein Zitat eines toten Dichters",l:["P","Da schimmeln wir ja im Stehen!","sad"]}]},
- {q:["P","Hihi! Stock! Noch einen! Noch schlechter!","happy"],o:[{t:"Eine Satire auf die Verwaltung",l:["P","Haben wir gelesen. Das Buch war besser.","roll"]},{t:"Ein Witz mit Aufbau und Pointe",l:["P","Aufbau! Sie sagt Aufbau! Igitt!","shock"]},{t:"Treffen sich zwei Pilze. Sagt der eine: Na, du Glückspilz?",ok:1}]},
- {q:["P","Glückspilz! Ich kann nicht mehr! Einen noch! Den allerschlimmsten!","happy"],o:[{t:"Geht ein Pilz in die Kneipe. Kein Platz. Sagt er: Dann stelle ich mich in die Ecke, ich bin ja so ein Champignon.",ok:1},{t:"Schweigen. Mit Haltung.",l:["P","Das ist Kunst! Pfui!","angry"]},{t:"Eine Geschichte mit Moral",l:["P","Moral? In diesem Wald?","shock"]}]}];
+ {q:["P","Erzähl uns einen Witz! Aber einen schlechten! Einen richtig schlechten!","happy"],o:[{t:"Eine feinsinnige Bemerkung über das Wetter",s:"Der Nebel wirkt heute geradezu nachdenklich.",e:"smug",l:["P","Buh! Zu klug! Runter von der Lichtung!","angry"]},{t:"Was ist braun und klebt? Ein Stock.",e:"smug",ok:1},{t:"Ein Zitat eines toten Dichters",s:"Über allen Gipfeln ist Ruh.",e:"sad",l:["P","Da schimmeln wir ja im Stehen!","sad"]}]},
+ {q:["P","Hihi! Stock! Noch einen! Noch schlechter!","happy"],o:[{t:"Eine Satire auf die Verwaltung",s:"Geht ein Antrag zum Amt. Er wird dort heute noch bearbeitet.",e:"smug",l:["P","Haben wir gelesen. Das Buch war besser.","roll"]},{t:"Ein Witz mit Aufbau und Pointe",s:"Also, zuerst müsst ihr wissen, warum der Bär einen Hut trägt.",e:"happy",l:["P","Aufbau! Sie sagt Aufbau! Igitt!","shock"]},{t:"Treffen sich zwei Pilze. Sagt der eine: Na, du Glückspilz?",e:"smug",ok:1}]},
+ {q:["P","Glückspilz! Ich kann nicht mehr! Einen noch! Den allerschlimmsten!","happy"],o:[{t:"Geht ein Pilz in die Kneipe. Kein Platz. Sagt er: Dann stelle ich mich in die Ecke, ich bin ja so ein Champignon.",e:"smug",ok:1},{t:"Schweigen. Mit Haltung.",s:0,l:["P","Das ist Kunst! Pfui!","angry"]},{t:"Eine Geschichte mit Moral",s:"Und die Moral von der Geschichte: Teilt euer Moos.",e:"smug",l:["P","Moral? In diesem Wald?","shock"]}]}];
 const talkPilze=async()=>{
  if(F.lit) return say(["P","Champignon! Hihihi! Champignon!","happy"],["T","Ich habe etwas Furchtbares angerichtet.","cam"]);
  if(!F.pilz){ F.pilz=1; await say(["T","Pilze. Grau und traurig. Wie ein Montag."],["P","Wir leuchten nur, wenn wir lachen! Und hier ist seit Jahren nichts mehr lustig!","sad"]) }

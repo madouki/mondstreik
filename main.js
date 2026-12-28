@@ -212,9 +212,11 @@ function placeSub(){const el=$('sub');if(el.hidden)return;if(FA){const w=el.offs
  if(a!=til&&!schau&&!ending&&til?.g.parent&&til.g.visible){const g=til.g.position,H=TOP[til.id]*til.g.scale.y,o=proj([g.x,g.y+H+(F.gull&&til.id=='tilda'?.5:.05),g.z]),u=proj([g.x,g.y+H*.6,g.z]),b=(u[1]-o[1])*.45,x=clamp(p[0],w,innerWidth-w);if(Math.abs(o[0]-x)<w-10+b*.6&&y<u[1]&&y+h>o[1]){const z=o[1]-h-4;if(z>=(innerWidth<700?56:6))y=z}}
  el.style.top=y+'px'}
 function menu(o){return new Promise(r=>{const el=$('ask');el.innerHTML='';for(const q of o){const b=document.createElement('button'),k=hash(q.t);b.textContent=q.t;if(!q.end&&F.fr?.[k])b.className='alt';b.onclick=()=>{el.hidden=true;sfx('click');if(!q.end)(F.fr??={})[k]=1;r(q)};el.append(b)}el.hidden=false;hud()})}
-async function ask(o){alle=0;busy++;try{for(;;){const q=await menu(o.filter(q=>!q.w||q.w()));await q.f?.();if(q.end)break}}finally{busy--;hud()}}
+// Gewaehlte Antwort spricht die Spielfigur selbst; s = gesprochener Satz, falls der Knopf nur beschreibt; [Regieanweisungen] bleiben stumm
+async function sagt(q){const t=q.s??q.t;if(t===0){emo(til,'cam');await wait(1.3);emo(til,null)}else if(t[0]!='[')await say([til.id=='knips'?'K':'T',t,q.e])}
+async function ask(o){alle=0;busy++;try{for(;;){const q=await menu(o.filter(q=>!q.w||q.w()));await sagt(q);await q.f?.();if(q.end)break}}finally{busy--;hud()}}
 async function pick(o){alle=0;busy++;try{return await menu(o)}finally{busy--;hud()}}
-async function quiz(o){alle=0;for(;;){const q=await menu(o);if(q.ok)return;await say(q.l)}}
+async function quiz(o){alle=0;for(;;){const q=await menu(o);await sagt(q);if(q.ok)return;await say(q.l)}}
 // Gegenstaende fliegen im Bogen: vom Fundort in die Tasche und beim Benutzen wieder heraus
 let wo=null;const knopf=i=>{const b=[...document.querySelectorAll('#inv button')].find(b=>b.dataset.i==i),r=b?.getBoundingClientRect();return r?.width&&r.left<innerWidth?[r.left+r.width/2,r.top+r.height/2]:[innerWidth*.6,innerHeight-40]};
 function tasche(i,a,b){if(!icons[i]||!started||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const P=p=>p.length>2?proj(p):p,[x,y]=P(a),[u,v]=P(b),rein=a.length>2,m=new Image,g=Math.min(120,innerHeight*.17);m.src=icons[i];m.className='flug';m.style.width=m.style.height=g+'px';document.body.append(m);const t=(p,q,k,r)=>`translate(${p-g/2}px,${q-g/2}px) scale(${k}) rotate(${r}deg)`,hx=lerp(x,u,.45),hy=Math.max(g*.6,Math.min(y,v)-innerHeight*.16);

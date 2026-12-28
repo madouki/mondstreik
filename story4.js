@@ -39,11 +39,11 @@ const talkSchleich=async()=>{
  if(!F.schl){ F.schl=1; save(); await say(["T","Guten Abend. Ich habe eine Vorladung. »Ein Himmel, zwei Monde.«"],["S","Der … Nächste … bitte.","happy"],["T","Das bin ich."],["S","Haben Sie … eine Nummer?","smug"],["T","Es ist doch sonst keiner hier.","roll"],["S","Dann geht es ja … schnell.","smug"],["T","Er hat für diesen Satz länger gebraucht als ich für die Anreise.","cam"]); return }
  if(!F.dran) return ask([
   {t:"Welche Nummer ist denn dran?",f:()=>say(["S","Zwölf.","smug"],["T","Und wo ist Nummer zwölf?"],["S","Verstorben. Aber … ordnungsgemäß.","sad"])},
-  {t:"Es ist wirklich dringend!",f:()=>say(["S","Dringend ist … Schalter neunhundert.","angry"],["T","Und wo ist der?"],["S","Der wird … gebaut.","smug"])},
+  {t:"Es ist wirklich dringend!",e:"angry",f:()=>say(["S","Dringend ist … Schalter neunhundert.","angry"],["T","Und wo ist der?"],["S","Der wird … gebaut.","smug"])},
   {t:"[Das Verfahren beschleunigen wollen]",w:()=>!F.rudeS,f:async()=>{ F.rudeS=1; await say(["T","Sagen Sie mal, tragen Sie das Haus, oder zieht es Sie rückwärts?","smug"],["S","Das ist … mein Homeoffice.","angry"],["T","Eins zu null für die Schnecke.","cam"]) }},
   {t:"Ich komme wieder.",end:1,f:()=>say(["S","Das sagen … alle.","sad"])}]);
  if(!F.eins) return ask([
-  {t:"Ich bin dran! Nummer dreizehn!",f:()=>say(["S","Richtig. Aber jetzt ist … Mittagspause.","happy"],["T","Seit wann?","shock"],["S","Seit 1954. Bis … ein Uhr. Sehen Sie auf … die Uhr.","smug"],["T","Die Uhr steht.","cam"],["S","Dann dauert es … noch.","happy"])},
+  {t:"Ich bin dran! Nummer dreizehn!",e:"happy",f:()=>say(["S","Richtig. Aber jetzt ist … Mittagspause.","happy"],["T","Seit wann?","shock"],["S","Seit 1954. Bis … ein Uhr. Sehen Sie auf … die Uhr.","smug"],["T","Die Uhr steht.","cam"],["S","Dann dauert es … noch.","happy"])},
   {t:"Was machen Sie in der Pause?",f:()=>say(["S","Salat.","happy"],["T","Und danach?"],["S","Es gab noch kein … Danach.","sad"])},
   {t:"Ich warte draußen.",end:1,f:()=>say(["S","Mahlzeit.","happy"])}]);
  if(F.trocken&&!F.nass) return say(["S","Das Kissen … ist trocken. Ohne Farbe … kein Stempel. Ohne Stempel … kein Mond.","sad"],["T","Und woher bekomme ich Farbe?"],["S","Wir nehmen nur … echtes Schwarz. Aus der Region.","smug"]);
@@ -70,7 +70,7 @@ const talkPluto=async()=>{
   {t:"Was haben die anderen Planeten gesagt?",w:()=>!F.ring,f:()=>say(["L","Jupiter hat gesagt, er ruft an.","happy"],["T","Und?"],["L","Er hat sehr viel um die Ohren. Neunzig Monde. Ich habe auch einen gewollt. Einen kleinen.","sad"])},
   {t:"[Eine aufbauende Bemerkung]",w:()=>!F.rudeL,f:async()=>{ F.rudeL=1; await say(["T","Schau mal, du bist immer noch der größte Zwerg.","smug"],["L","Eris ist fast genauso groß!","angry"],["T","Der zweitgrößte Zwerg. Vielleicht.","cam"],["L","Du bist nicht gut in so was, oder?","sad"]) }},
   {t:"Wie fühlt sich der Ring an?",w:()=>F.ring,f:()=>say(["L","Toll! Ich passe durch keine Tür mehr!","happy"],["T","So fängt Ruhm an."])},
-  {t:"Halt durch.",end:1,f:()=>say(["L","Mache ich! Ich kann das gut!","happy"])}]) };
+  {t:"Halt durch.",e:"happy",end:1,f:()=>say(["L","Mache ich! Ich kann das gut!","happy"])}]) };
 const plutoItems={
  reifen:async()=>{ take("reifen"); F.ring=1; g.ring(); sfx("kling"); await g.wait(.9); save(); await say(["L","Ein Ring! Ich habe einen Ring! Schau mal, ich bin Saturn, nur in nett!","shock"],["T","Er steht dir. Er riecht ein bisschen nach Sauerkraut.","smug"],["L","Weißt du was? Ich brauche gar keinen Ausweis mehr. Hier, nimm die Nummer. Sie ist noch warm.","happy"]); give("nummer"); await say(["T","Dreizehn. Meine Glückszahl. Sagt keiner, nie.","cam"]) },
  besen:()=>say(["L","Bin ich staubig? Das ist kein Staub, das ist meine Atmosphäre!","shock"]),
@@ -80,12 +80,12 @@ const plutoItems={
  kissenvoll:()=>say(["L","Das kenne ich! So sieht es bei mir zu Hause aus. Überall. Immer.","sad"]),
  bescheid:()=>say(["L","Oh! So einen wollte ich auch mal. Darf ich dran riechen?","happy"])};
 const LADEN=[
- {t:"M wie Mond",f:()=>say(["T","»Mahnungen. Mahnungen. Mayonnaise.« Das Letzte war wohl eine Verwechslung.","roll"])},
- {t:"K wie Käse",f:()=>say(["T","»Käse, siehe Mond.« Und beim Mond steht dann bestimmt: siehe Käse.","angry"])},
- {t:"S wie Stein",f:()=>say(["T","Sterne, Stempelpflicht, Steuern. Hinter den Steuern klopft jemand von innen.","shock"])},
- {t:"B wie Beleuchtung",f:async()=>{ F.akte=1; g.lade(); sfx("crank"); await g.wait(.8); give("akte"); save(); await say(["T","»Beleuchtung, nachts, freiberuflich.« Da ist er! Die Akte Mond!","happy"],["T","Unter der Akte liegt ein halbes Brot von 1954. Ich glaube, es hat mich gegrüßt.","cam"]) }}];
+ {t:"M wie Mond",s:"Probieren wir es einfach unter Mond.",f:()=>say(["T","»Mahnungen. Mahnungen. Mayonnaise.« Das Letzte war wohl eine Verwechslung.","roll"])},
+ {t:"K wie Käse",s:"Vielleicht unter Käse.",e:"roll",f:()=>say(["T","»Käse, siehe Mond.« Und beim Mond steht dann bestimmt: siehe Käse.","angry"])},
+ {t:"S wie Stein",s:"Er ist aus Stein. Also unter Stein.",f:()=>say(["T","Sterne, Stempelpflicht, Steuern. Hinter den Steuern klopft jemand von innen.","shock"])},
+ {t:"B wie Beleuchtung",s:"Er macht nachts Licht. Also unter Beleuchtung.",e:"smug",f:async()=>{ F.akte=1; g.lade(); sfx("crank"); await g.wait(.8); give("akte"); save(); await say(["T","»Beleuchtung, nachts, freiberuflich.« Da ist er! Die Akte Mond!","happy"],["T","Unter der Akte liegt ein halbes Brot von 1954. Ich glaube, es hat mich gegrüßt.","cam"]) }}];
 const schrank=async()=>{ if(F.akte) return say(["T","Ich habe, was ich brauche. Und das Brot will allein sein."]); if(!F.eins) return say(["T","Neun Schubladen. Solange keiner Dienst hat, darf ich sie bestimmt nicht … "],["S","Finger … weg.","angry"],["T","Wie hat er das gesehen? Er hat die Augen noch nicht mal fertig gedreht!","shock"]);
- await say(["T","Alles nach Beruf sortiert. Wo würde ich den Mond ablegen?"]); await ask([...LADEN.map(l=>({t:l.t,end:l.t[0]=="B",f:l.f})),{t:"[Schrank zumachen]",end:1}]) };
+ await say(["T","Alles nach Beruf sortiert. Wo würde ich den Mond ablegen?"]); await ask([...LADEN.map(l=>({t:l.t,s:l.s,e:l.e,end:l.t[0]=="B",f:l.f})),{t:"[Schrank zumachen]",end:1}]) };
 
 /* ---------- Terrasse ---------- */
 const talkMond=async()=>{
@@ -93,7 +93,7 @@ const talkMond=async()=>{
  await ask([
   {t:"Warum hängen Sie nicht am Himmel?",w:()=>!has("bescheid"),f:()=>say(["M","Belegt! Ich hänge jetzt auf halber Höhe. Wie eine Wäsche.","sad"],["M","Vorhin ist eine Ente gegen mich geflogen. Sie hat sich nicht mal entschuldigt.","angry"])},
   {t:"Ich brauche ein ernstes Lichtbild von Ihnen.",w:()=>F.eins&&!F.hatBild&&!has("lichtbild")&&!F.traurig,f:()=>say(["M","Ernst? Kein Problem. So?","happy"],["T","Das ist ein Grinsen."],["M","Und so?","smug"],["T","Das ist ein Grinsen mit Augenbraue.","roll"])},
-  {t:"Ihr Fanklub hat sich umbenannt.",w:()=>F.eins&&!F.hatBild&&!has("lichtbild")&&!F.traurig,f:async()=>{ F.traurig=1; await say(["M","Mein Fanklub? Der mit den drei Leuten?","happy"],["T","Er heißt jetzt »Käsefreunde Quallenau«. Es sind vierhundert."],["M","Vierhundert.","shock"],["T","Es gibt eine Hymne.","smug"],["M","Mir hat nie jemand eine Hymne …","sad"],["T","Genau so bleiben! Nicht bewegen!","happy"]); g.traurig(1) }},
+  {t:"Ihr Fanklub hat sich umbenannt.",e:"smug",w:()=>F.eins&&!F.hatBild&&!has("lichtbild")&&!F.traurig,f:async()=>{ F.traurig=1; await say(["M","Mein Fanklub? Der mit den drei Leuten?","happy"],["T","Er heißt jetzt »Käsefreunde Quallenau«. Es sind vierhundert."],["M","Vierhundert.","shock"],["T","Es gibt eine Hymne.","smug"],["M","Mir hat nie jemand eine Hymne …","sad"],["T","Genau so bleiben! Nicht bewegen!","happy"]); g.traurig(1) }},
   {t:"[Ein Kompliment machen]",w:()=>!F.rudeM4,f:async()=>{ F.rudeM4=1; await say(["T","Aus der Nähe sieht man die Krater kaum.","smug"],["M","Wirklich?","happy"],["T","Weil die Augenringe davor sind.","cam"],["M","Ich habe Nachtschicht! Seit immer!","angry"]) }},
   {t:"Wie geht es dem Sonnenbrand?",f:()=>say(["M","Er pellt sich. Es rieselt. Unten halten sie es für Schnee.","smug"],["T","Die Kinder haben Zungen rausgestreckt.","shock"],["M","Sagen Sie es ihnen nicht."])},
   {t:"Ich regle das.",end:1,f:()=>say(["M","Beeilen Sie sich. Mir schläft die Rückseite ein.","sad"])}]) };
