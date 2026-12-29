@@ -407,7 +407,7 @@ gl_FragColor=vec4(c,a);
 }`}));m.rotation.x=-Math.PI/2;return m};
 const dust=(()=>{const n=130,a=new Float32Array(n*3);for(let i=0;i<n;i++)a.set([Math.random()*22-9,Math.random()*5,Math.random()*13-7],i*3);const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.BufferAttribute(a,3));const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d'),r=x.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'#fff');r.addColorStop(1,'#fff0');x.fillStyle=r;x.fillRect(0,0,32,32);const p=new THREE.Points(q,new THREE.PointsMaterial({size:.075,map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,color:'#ffd0a0',opacity:.7,blending:THREE.AdditiveBlending}));S.add(p);return p})();
 // eigene Himmelsfarben: Horizont, Mitte, oben
-const RAND={office:'#03202c',praxis:'#6b2d06',lobby:'#04404c',amt:'#1a2530'};
+const RAND={office:'#03202c',praxis:'#4e1830',lobby:'#04404c',amt:'#1a2530'};
 const HIMMEL={harbor3:['#5aa8a0','#36508e','#17124a'],wald:['#5cb4ac','#3f5cae','#2a1c6a'],himmel:['#ffb0a8','#b06ad0','#2c1c78']};
 const LAMP={harbor:[[3.5,2.3,-1.9],[-1.7,2.4,3.6],[5.24,2.4,-3.2],[7.94,2.4,1.2]],office:[[1.93,1.5,-.55],[-.9,2.75,.3],[3,2.4,-2.4]],tower:[[-3.66,1.9,-.9]]};
 const extraG=[],extra=q=>{extraG.push(q);S.add(q);return q},kaeseM=new THREE.MeshBasicMaterial({vertexColors:true,color:new THREE.Color(1.25,1.25,1.0),fog:false});let kaese=null;
