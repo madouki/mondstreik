@@ -9,7 +9,7 @@ export const KULISSE={
  ["maentel","Vergessene Mäntel",[3.95,2.2,1.65],.55,[3.3,1.6],"Nehmen",[["T","Drei Mäntel. Einer davon hat gerade eingeatmet.","shock"]],[["T","In der Tasche ist ein Zettel. »Bin gleich zurück.« Von 1987.","cam"]]],
  ["standuhr","Standuhr",[-3.9,1.7,-.8],.5,[-3.3,.0],"Aufziehen",[["T","Vier Uhr. Immer. Zweimal am Tag ist sie die klügste im Raum.","smug"]],[["F","Die hat jemand verloren, weil er keine Zeit hatte."],["T","Sagen Sie das den ganzen Tag?","roll"],["F","Nur wenn jemand fragt. Also seit neun Jahren nicht.","happy"]]]],
 "1:tower":[
- ["dorf","Lichter von Quallenau",[-10.5,-1.6,-26],1.7,[-3.0,2.2],"Winken",[["T","Von hier oben sieht Quallenau fast bewohnbar aus."]],[["T","Ich habe gewinkt. Drei Lichter sind ausgegangen. Man kennt mich.","roll"]]]],
+ ["dorf","Lichter von Quallenau",[-45,-16.5,-63],1.6,[-3.0,2.2],"Winken",[["T","Von hier oben sieht Quallenau fast bewohnbar aus."]],[["T","Ich habe gewinkt. Drei Lichter sind ausgegangen. Man kennt mich.","roll"]]]],
 "2:wald":[
  ["stumpf","Baumstumpf",[-7.7,.4,3.7],.6,[-2.6,3.4],"Zählen",[["T","Hundertzwölf Ringe. Und ein Abdruck von sehr geraden Zähnen."]],[["T","Der Rest vom Baum ist jetzt eine Zahnarztpraxis. So macht man Karriere.","smug"]]],
  ["wegpilze","Kleine Leuchtpilze",[1.05,.25,2.38],.34,[.9,1.6],"Streicheln",[["T","Die leuchten von allein. Streber.","roll"]],[["T","Sie kichern nicht. Sie räuspern sich. Das sind die Lehrer unter den Pilzen.","cam"]]]],
